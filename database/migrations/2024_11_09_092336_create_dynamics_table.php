@@ -17,8 +17,10 @@ return new class extends Migration
             $table->string("section")->nullable();
             $table->string("icon")->nullable();
             $table->string("title")->nullable();
-            $table->string("color")->nullable();
+            $table->string("link")->nullable();
+            $table->string("additional")->nullable();
             $table->text("description")->nullable();
+            $table->string("color")->nullable();
             $table->text("image")->nullable();
             $table->integer("priority")->default(0);
             $table->timestamps();

@@ -9,4 +9,7 @@ use Filament\Resources\Pages\CreateRecord;
 class CreateBanner extends CreateRecord
 {
     protected static string $resource = BannerResource::class;
+    protected function mutateFormDataBeforeCreate(array $data): array {
+        return $data;
+    }
 }

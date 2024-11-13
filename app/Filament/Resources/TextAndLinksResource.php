@@ -1,0 +1,95 @@
+<?php
+
+namespace App\Filament\Resources;
+
+use App\Filament\Resources\TextAndLinksResource\Pages;
+use App\Filament\Resources\TextAndLinksResource\RelationManagers;
+use App\Models\Dynamic;
+use App\Models\Page;
+use App\Models\Section;
+use App\Models\TextAndLinks;
+use Filament\Forms;
+use Filament\Forms\Form;
+use Filament\Resources\Resource;
+use Filament\Tables;
+use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\SoftDeletingScope;
+
+class TextAndLinksResource extends Resource
+{
+    protected static ?string $model = Dynamic::class;
+
+    protected static ?string $navigationIcon = 'heroicon-o-link';
+
+    protected static ?string $modelLabel = 'Text & Links';
+
+    public static function form(Form $form): Form
+    {
+        return $form
+            ->schema([
+                Forms\Components\Section::make("Positions")->columns(2)->schema([
+                    Forms\Components\Select::make("section")
+                        ->options(fn(Forms\Get $get) => (Section::ALL_SECTIONS[Page::TEXT]))
+                        ->native(false)
+                        ->required()
+                        ->searchable(),
+                ]),
+
+                Forms\Components\Fieldset::make("Title & Description")->schema([
+                    Forms\Components\Split::make([
+                        Forms\Components\Grid::make(1)->schema([
+                            Forms\Components\TextInput::make("title")->required(),
+                            Forms\Components\Textarea::make("description")->required(),
+                        ]),
+                        Forms\Components\Grid::make(1)->schema([
+                            Forms\Components\TextInput::make("link")->default("#"),
+                        ]),
+                    ]),
+                ])->columns(1),
+            ]);
+    }
+
+    public static function table(Table $table): Table
+    {
+        return $table
+            ->query(function () {
+                return Dynamic::query()
+                    ->where('page', Page::TEXT)
+                    ->where('section', array_keys(Section::ALL_SECTIONS[Page::TEXT]));
+            })
+            ->columns([
+                Tables\Columns\TextColumn::make("section"),
+                Tables\Columns\TextColumn::make("title"),
+                Tables\Columns\TextColumn::make("description")->html(),
+                Tables\Columns\TextColumn::make("link"),
+            ])
+            ->filters([
+                //
+            ])
+            ->actions([
+                Tables\Actions\EditAction::make(),
+            ])
+            ->bulkActions([
+                Tables\Actions\BulkActionGroup::make([
+                    Tables\Actions\DeleteBulkAction::make(),
+                ]),
+            ]);
+    }
+
+    public static function getRelations(): array
+    {
+        return [
+            //
+        ];
+    }
+
+    public static function getPages(): array
+    {
+        return [
+            'index' => Pages\ListTextAndLinks::route('/'),
+            'create' => Pages\CreateTextAndLinks::route('/create'),
+            'edit' => Pages\EditTextAndLinks::route('/{record}/edit'),
+        ];
+    }
+}

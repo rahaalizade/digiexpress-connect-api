@@ -1,0 +1,49 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+class Section extends Model
+{
+    public const ALL_SECTIONS = [
+        Page::GENERAL => [
+            "FOOTER_DESCRIPTION" => "Footer Description",
+            "FOOTER_LINK_A" => "Footer Link A",
+            "FOOTER_LINK_B" => "Footer Link B",
+            "BENEFITS" => "Our Benefits",
+            "HIRING_PROCESS" => "Hiring Process",
+        ],
+        Page::TEXT => [
+            "HERO_INFO" => "HERO INFO",
+            "STORY_TEXT" => "STORY TEXT",
+            "NAV" => "NAV",
+            "FOOTER_TEXT" => "FOOTER TEXT",
+            "FOOTER_A_LINKS" => "FOOTER A LINKS",
+            "FOOTER_B_LINKS" => "FOOTER B LINKS",
+        ],
+        Page::HOME => [
+            "VALUES" => "Values Section",
+            "OUR_CULTURE" => "Our Culture",
+            "UNDER_TEAMS_BANNERS" => "Under Teams Banners",
+            "UNDER_JOBS_BANNERS" => "Under Jobs Banners",
+            "FAQ" => "FAQ",
+        ],
+        Page::JOB => [],
+        Page::BLOG => [
+            "BLOG_A_BANNERS" => "Blog A Banners",
+            "BLOG_B_BANNERS" => "Blog B Banners",
+        ],
+        Page::BLOG_DETAIL => [],
+        Page::PODCAST => [
+            "PODCAST_A_BANNERS" => "Podcast A Banners",
+            "PODCAST_B_BANNERS" => "Podcast B Banners",
+        ],
+        Page::PODCAST_DETAIL => [],
+        Page::STORY => [
+            "STORY_ITEM" => "Story Items",
+        ],
+        Page::FORM => [],
+        Page::GALLERY => [],
+    ];
+}

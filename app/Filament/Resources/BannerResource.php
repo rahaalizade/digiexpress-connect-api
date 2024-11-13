@@ -5,13 +5,13 @@ namespace App\Filament\Resources;
 use App\Filament\Resources\BannerResource\Pages;
 use App\Filament\Resources\BannerResource\RelationManagers;
 use App\Models\Banner;
+use App\Models\Page;
+use App\Models\Section;
 use Filament\Forms;
 use Filament\Forms\Form;
 use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Table;
-use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\SoftDeletingScope;
 
 class BannerResource extends Resource
 {
@@ -23,7 +23,31 @@ class BannerResource extends Resource
     {
         return $form
             ->schema([
-                //
+                Forms\Components\Section::make("Positions")->columns(2)->schema([
+                    Forms\Components\Select::make("page")
+                        ->options(Page::PAGES)
+                        ->native(false)
+                        ->searchable()->live(true),
+                    Forms\Components\Select::make("section")
+                        ->options(fn(Forms\Get $get) => $get('page') ? Section::ALL_SECTIONS[$get('page')] : Section::ALL_SECTIONS)
+                        ->native(false)
+                        ->searchable(),
+                ]),
+                Forms\Components\Section::make("Banner")->columns(2)->schema([
+                    Forms\Components\FileUpload::make("image")->disk("local"),
+                    Forms\Components\FileUpload::make("image_mobile")->disk("local"),
+                    Forms\Components\Select::make("type")
+                        ->options(Banner::TYPES)
+                        ->native(false)
+                        ->default("C")
+                        ->searchable(),
+                ]),
+                Forms\Components\TextInput::make("link")
+                    ->default("#")
+                    ->helperText("For internal links use: /link/to and for external ones: https://****")
+                ,
+                Forms\Components\Toggle::make("active")
+                    ->helperText("Banner is visible only when it's in active mode"),
             ]);
     }
 
@@ -31,7 +55,18 @@ class BannerResource extends Resource
     {
         return $table
             ->columns([
-                //
+                Tables\Columns\TextColumn::make("page"),
+                Tables\Columns\TextColumn::make("section"),
+                Tables\Columns\TextColumn::make('status')
+                    ->badge()
+                    ->getStateUsing(fn(Banner $record): string => $record->active ? 'Published' : 'Draft')
+                    ->colors([
+                        'success' => 'Published',
+                    ])->toggleable(),
+                Tables\Columns\TextColumn::make("type"),
+                Tables\Columns\ImageColumn::make("image")->disk("local"),
+                Tables\Columns\ImageColumn::make("image_mobile")->disk("local"),
+                Tables\Columns\TextColumn::make("link"),
             ])
             ->filters([
                 //

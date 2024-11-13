@@ -20,6 +20,7 @@ return new class extends Migration
                 "X",
             ])->default("A");
             $table->text("image")->default("");
+            $table->text("image_mobile")->nullable()->default("");
             $table->string("link")->default("#");
             $table->boolean("active")->default(true);
             $table->string("page")->default("n/a");
