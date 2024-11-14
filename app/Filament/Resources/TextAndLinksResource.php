@@ -30,7 +30,7 @@ class TextAndLinksResource extends Resource
             ->schema([
                 Forms\Components\Section::make("Positions")->columns(2)->schema([
                     Forms\Components\Select::make("section")
-                        ->options(fn(Forms\Get $get) => (Section::ALL_SECTIONS[Page::TEXT]))
+                        ->options(Section::ALL_SECTIONS[Page::TEXT])
                         ->native(false)
                         ->required()
                         ->searchable(),
@@ -56,7 +56,7 @@ class TextAndLinksResource extends Resource
             ->query(function () {
                 return Dynamic::query()
                     ->where('page', Page::TEXT)
-                    ->where('section', array_keys(Section::ALL_SECTIONS[Page::TEXT]));
+                    ->whereIn('section', array_keys(Section::ALL_SECTIONS[Page::TEXT]));
             })
             ->columns([
                 Tables\Columns\TextColumn::make("section"),

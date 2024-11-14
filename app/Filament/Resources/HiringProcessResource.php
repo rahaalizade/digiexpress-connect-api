@@ -48,7 +48,7 @@ class HiringProcessResource extends Resource
             })
             ->columns([
                 Tables\Columns\TextColumn::make("title"),
-                Tables\Columns\TextColumn::make("priority"),
+                Tables\Columns\TextInputColumn::make("priority"),
                 Tables\Columns\ImageColumn::make("image")->disk("local"),
             ])
             ->filters([

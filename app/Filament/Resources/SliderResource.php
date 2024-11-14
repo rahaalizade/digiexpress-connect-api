@@ -49,11 +49,11 @@ class SliderResource extends Resource
     {
         return $table
             ->columns([
-                Tables\Columns\TextColumn::make("team.name"),
-                Tables\Columns\TextColumn::make("title"),
-                Tables\Columns\TextColumn::make("description")->html(),
+                Tables\Columns\TextColumn::make("page"),
+                Tables\Columns\TextColumn::make("section"),
                 Tables\Columns\ImageColumn::make("image"),
-                Tables\Columns\TextColumn::make("title"),
+                Tables\Columns\TextColumn::make("alt"),
+                Tables\Columns\TextColumn::make("link"),
             ])
             ->filters([
                 //

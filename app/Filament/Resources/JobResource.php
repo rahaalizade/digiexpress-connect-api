@@ -70,6 +70,7 @@ class JobResource extends Resource
                 Tables\Columns\TextColumn::make("team.name")->label("Team"),
                 Tables\Columns\TextColumn::make("name_en"),
                 Tables\Columns\TextColumn::make("level"),
+                Tables\Columns\ToggleColumn::make("active"),
             ])
             ->filters([
                 //
