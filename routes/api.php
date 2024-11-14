@@ -2,6 +2,8 @@
 
 use App\Http\Controllers\DynamicController;
 use App\Http\Controllers\GalleryController;
+use App\Http\Controllers\SliderController;
+use App\Http\Controllers\TeamController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -17,24 +19,22 @@ Route::group(['prefix' => 'v1'], function () {
     });
 
     Route::group(['prefix' => 'page'], function () {
-        Route::get("{page}", [DynamicController::class, "pageInformation"]);
+        Route::get("{page}", [DynamicController::class, "pageInformation"]); // [X] //
     });
 
     Route::group(['prefix' => 'gallery'], function () {
-        // Searchable and team
-        Route::get("list", [GalleryController::class, "list"]);
-        Route::get("{gallery}", [GalleryController::class, "get"]);
+        Route::get("list", [GalleryController::class, "list"]); // [X] //
+        Route::get("{gallery}", [GalleryController::class, "get"]); // [X] //
     });
 
     Route::group(['prefix' => 'slider'], function () {
-        // PAGE
-        Route::get("list", [GalleryController::class, "list"]);
+        Route::get("list", [SliderController::class, "list"]); // [X] //
     });
 
     Route::group(['prefix' => 'teams'], function () {
         // Searchable and team
-        Route::get("list", [GalleryController::class, "list"]);
-        Route::get("{team}", [GalleryController::class, "list"]);
+        Route::get("list", [TeamController::class, "list"]);
+        Route::get("{team}", [TeamController::class, "get"]);
     });
 
     Route::group(['prefix' => 'jobs'], function () {
