@@ -3,6 +3,7 @@
 namespace App\Filament\Resources;
 
 use App\Filament\Resources\JobResource\Pages;
+use App\Filament\Resources\JobResource\Widgets\StatsOverview;
 use App\Models\JobsPosition;
 use App\Models\Team;
 use Filament\Forms;
@@ -96,6 +97,13 @@ class JobResource extends Resource
             'index' => Pages\ListJobs::route('/'),
             'create' => Pages\CreateJob::route('/create'),
             'edit' => Pages\EditJob::route('/{record}/edit'),
+        ];
+    }
+
+    public static function getWidgets(): array
+    {
+        return [
+            StatsOverview::make()
         ];
     }
 }

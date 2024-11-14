@@ -20,7 +20,7 @@ class SliderResource extends Resource
 {
     protected static ?string $model = Slider::class;
 
-    protected static ?string $navigationIcon = 'heroicon-o-photo';
+    protected static ?string $navigationIcon = 'heroicon-o-code-bracket-square';
 
     public static function form(Form $form): Form
     {
@@ -36,7 +36,6 @@ class SliderResource extends Resource
                         ->native(false)
                         ->searchable(),
                 ]),
-
                 Forms\Components\Fieldset::make("Slide Information")->schema([
                     Forms\Components\FileUpload::make("image")->required(),
                     Forms\Components\TextInput::make("alt"),
