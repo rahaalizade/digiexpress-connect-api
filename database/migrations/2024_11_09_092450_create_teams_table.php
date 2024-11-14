@@ -13,12 +13,15 @@ return new class extends Migration
     {
         Schema::create('teams', function (Blueprint $table) {
             $table->id();
-            $table->string("name");
+            $table->bigInteger("cando_id")->nullable();
+            $table->string("name")->nullable();
+            $table->string("name_en")->nullable();
             $table->string("manager_name")->nullable();
             $table->string("manager_position")->nullable();
             $table->text("manager_image")->nullable();
             $table->text("cover")->nullable();
             $table->text("description")->nullable();
+            $table->boolean("visible")->default(true);
             $table->timestamps();
         });
     }

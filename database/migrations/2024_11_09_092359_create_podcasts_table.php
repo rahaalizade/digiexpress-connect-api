@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('podcasts', function (Blueprint $table) {
             $table->id();
-            $table->foreignIdFor(\App\Models\Teams::class);
+            $table->foreignIdFor(\App\Models\Team::class);
             $table->string("title");
             $table->text("body");
             $table->text("embed");

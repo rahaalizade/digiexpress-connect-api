@@ -13,18 +13,22 @@ return new class extends Migration
     {
         Schema::create('job_positions', function (Blueprint $table) {
             $table->id();
-            $table->foreignIdFor(\App\Models\Teams::class);
-            $table->string("name");
+            $table->foreignIdFor(\App\Models\Team::class);
+            $table->unsignedInteger("cando_id")->nullable();
+            $table->string("cando_url")->nullable();
+            $table->string("name")->nullable();
             $table->string("name_en")->nullable();
             $table->string("location")->nullable();
             $table->string("working_days")->nullable();
             $table->string("level")->nullable();
             $table->string("age")->nullable();
             $table->string("gender")->nullable();
-            $table->boolean("active")->default(false);
             $table->text("description")->nullable();
-            $table->text("body");
+            $table->text("body")->nullable();
             $table->text("cover")->nullable();
+            $table->json("cando_data")->nullable();
+            $table->boolean("active")->default(true);
+            $table->boolean("visible")->default(true);
             $table->timestamps();
         });
     }

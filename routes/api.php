@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\DynamicController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -15,8 +16,6 @@ Route::group(['prefix' => 'v1'], function () {
     });
 
     Route::group(['prefix' => 'page'], function () {
-        Route::get("{page}", function ($page) {
-            return response()->json(['message' => "You are on page {$page}"]);
-        });
+        Route::get("{page}", [DynamicController::class, "pageInformation"]);
     });
 });

@@ -1,6 +1,6 @@
 <?php
 
-use App\Models\Teams;
+use App\Models\Team;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
@@ -14,7 +14,7 @@ return new class extends Migration
     {
         Schema::create('galleries', function (Blueprint $table) {
             $table->id();
-            $table->foreignIdFor(Teams::class);
+            $table->foreignIdFor(Team::class);
             $table->text("image");
             $table->string("ratio")->nullable();
             $table->string("link")->default("#")->nullable();

@@ -122,5 +122,6 @@ return [
         'driver' => env('APP_MAINTENANCE_DRIVER', 'file'),
         'store' => env('APP_MAINTENANCE_STORE', 'database'),
     ],
-
+    'cando_url' => "https://careerapi.hrcando.ir/api/v1/CareerPageCompany",
+    'cando_api_key' => "0863577C-89CB-4456-B965-C336D7C509B9"
 ];
