@@ -28,13 +28,17 @@ class TeamsResource extends Resource
                             Forms\Components\TextInput::make("name")->required(),
                             Forms\Components\RichEditor::make("description")->required(),
                         ]),
-                        Forms\Components\FileUpload::make("cover")->required(),
+                        Forms\Components\FileUpload::make("cover")
+                            ->visibility("private")
+                            ->disk("s3")
+                            ->required(),
                     ]),
                 ])->columns(1),
                 Forms\Components\Fieldset::make("Team Information")->schema([
                     Forms\Components\TextInput::make("manager_name")->required(),
                     Forms\Components\TextInput::make("manager_position")->required(),
-                    Forms\Components\FileUpload::make("manager_image")->required(),
+                    Forms\Components\FileUpload::make("manager_image")
+                        ->visibility("private")->disk("s3")->required(),
                 ]),
                 Forms\Components\Toggle::make("visible")->label("Visible to users")
             ]);
@@ -46,10 +50,10 @@ class TeamsResource extends Resource
             ->columns([
                 Tables\Columns\TextColumn::make("name"),
                 Tables\Columns\TextColumn::make("description")->html(),
-                Tables\Columns\ImageColumn::make("cover"),
+                Tables\Columns\ImageColumn::make("cover")->visibility("private")->disk("s3"),
                 Tables\Columns\TextColumn::make("manager_name"),
                 Tables\Columns\TextColumn::make("manager_position"),
-                Tables\Columns\ImageColumn::make("manager_image"),
+                Tables\Columns\ImageColumn::make("manager_image")->visibility("private")->disk("s3"),
             ])
             ->filters([
                 //

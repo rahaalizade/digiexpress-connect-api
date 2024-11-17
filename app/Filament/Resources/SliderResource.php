@@ -58,7 +58,7 @@ class SliderResource extends Resource
             ->columns([
                 Tables\Columns\TextColumn::make("page"),
                 Tables\Columns\TextColumn::make("section"),
-                Tables\Columns\ImageColumn::make("image"),
+                Tables\Columns\ImageColumn::make("image")->visibility("private")->disk("s3"),
                 Tables\Columns\TextColumn::make("alt"),
                 Tables\Columns\TextColumn::make("link"),
             ])

@@ -56,7 +56,7 @@ class GalleryResource extends Resource
                 Tables\Columns\TextColumn::make("team.name"),
                 Tables\Columns\TextColumn::make("title"),
                 Tables\Columns\TextColumn::make("description")->html(),
-                Tables\Columns\ImageColumn::make("image"),
+                Tables\Columns\ImageColumn::make("image")->visibility("private")->disk("s3"),
                 Tables\Columns\TextColumn::make("title"),
             ])
             ->filters([

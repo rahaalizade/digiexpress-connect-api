@@ -35,7 +35,10 @@ class JobResource extends Resource
                             Forms\Components\RichEditor::make("body")->required(),
                         ]),
                         Forms\Components\Grid::make(1)->schema([
-                            Forms\Components\FileUpload::make("cover")->required(),
+                            Forms\Components\FileUpload::make("cover")
+                                ->visibility("private")
+                                ->disk("s3")
+                                ->required(),
                             Forms\Components\Select::make("team_id")->label("Team")
                                 ->options(Team::all()->pluck('name', 'id'))->required()->searchable(),
                             Forms\Components\TextInput::make("cando_url")->label("Cando Link")->required()
