@@ -10,11 +10,13 @@ use App\Models\Slider;
 use App\Models\Team;
 use Filament\Forms;
 use Filament\Forms\Form;
+use Filament\Pages\Concerns\InteractsWithFormActions;
 use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
+use Livewire\WithFileUploads;
 
 class SliderResource extends Resource
 {
@@ -22,6 +24,7 @@ class SliderResource extends Resource
 
     protected static ?string $navigationIcon = 'heroicon-o-code-bracket-square';
 
+    use WithFileUploads;
     public static function form(Form $form): Form
     {
         return $form
@@ -37,10 +40,14 @@ class SliderResource extends Resource
                         ->searchable(),
                 ]),
                 Forms\Components\Fieldset::make("Slide Information")->schema([
-                    Forms\Components\FileUpload::make("image")->required(),
+                    Forms\Components\FileUpload::make("image")
+                        ->preserveFilenames()
+                        ->placeholder('Image')
+                        ->disk('s3')
+                        ->visibility("private")
+                        ->directory('photos'),
                     Forms\Components\TextInput::make("alt"),
                     Forms\Components\TextInput::make("link")->default("#"),
-
                 ])->columns(1),
             ]);
     }
