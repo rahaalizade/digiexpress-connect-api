@@ -38,7 +38,10 @@ class GalleryResource extends Resource
                     ]),
                 ])->columns(1),
 
-                Forms\Components\FileUpload::make("image")->required(),
+                Forms\Components\FileUpload::make("image")
+                    ->visibility("private")
+                    ->disk("s3")
+                    ->required(),
                 Forms\Components\Select::make("ratio")->options([
                     "16:6",
                 ])->helperText("it's not required"),
