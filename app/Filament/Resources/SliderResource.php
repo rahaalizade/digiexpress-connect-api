@@ -43,7 +43,7 @@ class SliderResource extends Resource
                     Forms\Components\FileUpload::make("image")
                         ->preserveFilenames()
                         ->placeholder('Image')
-                        ->disk('s3')
+                        ->disk("s3")
                         ->visibility("private")
                         ->directory('photos'),
                     Forms\Components\TextInput::make("alt"),

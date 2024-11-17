@@ -34,8 +34,8 @@ class BannerResource extends Resource
                         ->searchable(),
                 ]),
                 Forms\Components\Section::make("Banner")->columns(2)->schema([
-                    Forms\Components\FileUpload::make("image")->disk("local"),
-                    Forms\Components\FileUpload::make("image_mobile")->disk("local"),
+                    Forms\Components\FileUpload::make("image")->visibility("private")->disk("s3"),
+                    Forms\Components\FileUpload::make("image_mobile")->visibility("private")->disk("s3"),
                     Forms\Components\Select::make("type")
                         ->options(Banner::TYPES)
                         ->native(false)
@@ -64,8 +64,8 @@ class BannerResource extends Resource
                         'success' => 'Published',
                     ])->toggleable(),
                 Tables\Columns\TextColumn::make("type"),
-                Tables\Columns\ImageColumn::make("image")->disk("local"),
-                Tables\Columns\ImageColumn::make("image_mobile")->disk("local"),
+                Tables\Columns\ImageColumn::make("image")->visibility("private")->disk("s3"),
+                Tables\Columns\ImageColumn::make("image_mobile")->visibility("private")->disk("s3"),
                 Tables\Columns\TextColumn::make("link"),
             ])
             ->filters([

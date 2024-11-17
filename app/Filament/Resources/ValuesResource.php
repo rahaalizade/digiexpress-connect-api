@@ -5,7 +5,6 @@ namespace App\Filament\Resources;
 use App\Filament\Resources\ValuesResource\Pages;
 use App\Filament\Resources\ValuesResource\RelationManagers;
 use App\Models\Dynamic;
-use App\Models\Page;
 use Filament\Forms;
 use Filament\Forms\Form;
 use Filament\Resources\Resource;
@@ -32,7 +31,7 @@ class ValuesResource extends Resource
                             Forms\Components\Textarea::make("description")->required(),
                         ]),
                         Forms\Components\Grid::make(1)->schema([
-                            Forms\Components\FileUpload::make("image")->disk("local")->required(),
+                            Forms\Components\FileUpload::make("image")->visibility("private")->disk("s3")->required(),
                         ]),
                     ]),
                 ])->columns(1),
@@ -50,7 +49,7 @@ class ValuesResource extends Resource
             ->columns([
                 Tables\Columns\TextColumn::make("title"),
                 Tables\Columns\TextColumn::make("description"),
-                Tables\Columns\ImageColumn::make("image")->disk("local"),
+                Tables\Columns\ImageColumn::make("image")->visibility("private")->disk("s3"),
             ])
             ->filters([])
             ->actions([

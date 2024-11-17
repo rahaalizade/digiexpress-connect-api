@@ -38,7 +38,7 @@ class StoryItemResource extends Resource
                         ]),
                         Forms\Components\Grid::make(1)->schema([
                             Forms\Components\TextInput::make("additional")->label("When")->helperText("For ex: فروردین ۱۳۴۲")->required(),
-                            Forms\Components\FileUpload::make("image")->disk("local")->required(),
+                            Forms\Components\FileUpload::make("image")->visibility("private")->disk("s3")->required(),
                         ]),
                     ]),
                 ])->columns(1),
@@ -58,7 +58,7 @@ class StoryItemResource extends Resource
                 Tables\Columns\TextColumn::make("description")->html(),
                 Tables\Columns\TextColumn::make("additional"),
                 Tables\Columns\TextColumn::make("priority"),
-                Tables\Columns\ImageColumn::make("image")->disk("local"),
+                Tables\Columns\ImageColumn::make("image")->visibility("private")->disk("s3"),
             ])
             ->filters([
                 //

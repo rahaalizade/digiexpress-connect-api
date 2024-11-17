@@ -33,7 +33,7 @@ class CultureResource extends Resource
                             Forms\Components\Textarea::make("description")->required(),
                         ]),
                         Forms\Components\Grid::make(1)->schema([
-                            Forms\Components\FileUpload::make("image")->disk("local")->required(),
+                            Forms\Components\FileUpload::make("image")->visibility("private")->disk("s3")->required(),
                         ]),
                     ]),
                 ])->columns(1),
@@ -51,7 +51,7 @@ class CultureResource extends Resource
             ->columns([
                 Tables\Columns\TextColumn::make("title"),
                 Tables\Columns\TextColumn::make("description"),
-                Tables\Columns\ImageColumn::make("image")->disk("local"),
+                Tables\Columns\ImageColumn::make("image")->visibility("private")->disk("s3"),
             ])
             ->filters([
                 //
