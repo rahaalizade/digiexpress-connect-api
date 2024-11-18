@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\DynamicController;
 use App\Http\Controllers\GalleryController;
+use App\Http\Controllers\JobsController;
 use App\Http\Controllers\SliderController;
 use App\Http\Controllers\TeamController;
 use Illuminate\Http\Request;
@@ -39,8 +40,8 @@ Route::group(['prefix' => 'v1'], function () {
 
     Route::group(['prefix' => 'jobs'], function () {
         // Searchable and team
-        Route::get("{team}/jobs", [GalleryController::class, "list"]);
-        Route::get("{job}", [GalleryController::class, "list"]);
+        Route::get("{team}/jobs", [JobsController::class, "list"]);
+        Route::get("{job}", [JobsController::class, "get"]);
     });
 
     Route::group(['prefix' => 'podcast'], function () {

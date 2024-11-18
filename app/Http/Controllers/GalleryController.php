@@ -14,11 +14,11 @@ class GalleryController extends Controller
         if ($request->get("team_id") != null){
             $gallery->where("team_id", $request->get("team_id"));
         }
-        return Response::Success("Gallery list", $gallery->get());
+        return Response::Success("Gallery list", $gallery->with("team")->get());
     }
 
     public function get(Gallery $gallery)
     {
-        return Response::Success("Gallery", $gallery);
+        return Response::Success("Gallery", $gallery->with("team")->first());
     }
 }
