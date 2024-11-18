@@ -15,6 +15,6 @@ class TeamController extends Controller
 
     public function get(Team $team)
     {
-        return Response::Success("Team", $team->with("jobs")->get());
+        return Response::Success("Team", $team->with("jobs")->first());
     }
 }
