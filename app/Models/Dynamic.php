@@ -7,19 +7,15 @@ use Illuminate\Support\Facades\Storage;
 
 class Dynamic extends Model
 {
-    public function getIconAttribute($value)
+    protected $appends = ['icon_url', 'image_url'];
+
+    public function getIconUrlAttribute()
     {
-        if ($value) {
-            return Storage::disk("s3")->url($value);
-        }
-        return null;
+        return $this->icon ? Storage::disk('s3')->url($this->icon) : null;
     }
 
-    public function getImageAttribute($value)
+    public function getImageUrlAttribute()
     {
-        if ($value) {
-            return Storage::disk("s3")->url($value);
-        }
-        return null;
+        return $this->image ? Storage::disk('s3')->url($this->image) : null;
     }
 }

@@ -64,8 +64,8 @@ class BannerResource extends Resource
                         'success' => 'Published',
                     ])->toggleable(),
                 Tables\Columns\TextColumn::make("type"),
-                Tables\Columns\ImageColumn::make("image")->visibility("private")->disk("s3"),
-                Tables\Columns\ImageColumn::make("image_mobile")->visibility("private")->disk("s3"),
+                Tables\Columns\ImageColumn::make("image")->disk("s3"),
+                Tables\Columns\ImageColumn::make("image_mobile")->disk("s3"),
                 Tables\Columns\TextColumn::make("link"),
             ])
             ->filters([

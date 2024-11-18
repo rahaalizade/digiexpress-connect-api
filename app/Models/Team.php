@@ -7,24 +7,25 @@ use Illuminate\Support\Facades\Storage;
 
 class Team extends Model
 {
+    protected $appends = ['cover_url', 'manager_image_url'];
+
     public function jobs()
     {
         return $this->hasMany(JobsPosition::class);
     }
 
-    public function getCoverAttribute($value)
+    public function galleries()
     {
-        if ($value) {
-            return Storage::disk("s3")->url($value);
-        }
-        return null;
+        return $this->hasMany(Gallery::class);
     }
 
-    public function getManagerImageAttribute($value)
+    public function getCoverUrlAttribute()
     {
-        if ($value) {
-            return Storage::disk("s3")->url($value);
-        }
-        return null;
+        return $this->cover ? Storage::disk('s3')->url($this->cover) : null;
+    }
+
+    public function getManagerImageUrlAttribute()
+    {
+        return $this->manager_image ? Storage::disk('s3')->url($this->manager_image) : null;
     }
 }

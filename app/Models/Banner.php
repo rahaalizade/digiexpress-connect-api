@@ -7,6 +7,7 @@ use Illuminate\Support\Facades\Storage;
 
 class Banner extends Model
 {
+    protected $appends = ['image_url', "image_mobile_url"];
     protected $fillable = [
         "page",
         "section",
@@ -22,19 +23,13 @@ class Banner extends Model
         "X" => "Unknown (Free)",
     ];
 
-    public function getImageAttribute($value)
+    public function getImageUrlAttribute()
     {
-        if ($value) {
-            return Storage::disk("s3")->url($value);
-        }
-        return null;
+        return $this->image ? Storage::disk('s3')->url($this->image) : null;
     }
 
-    public function getImageMobileAttribute($value)
+    public function getImageMobileUrlAttribute()
     {
-        if ($value) {
-            return Storage::disk("s3")->url($value);
-        }
-        return null;
+        return $this->image_mobile ? Storage::disk('s3')->url($this->image_mobile) : null;
     }
 }

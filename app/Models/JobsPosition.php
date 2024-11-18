@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\Storage;
 class JobsPosition extends Model
 {
     protected $table = 'job_positions';
+    protected $appends = ['cover_url'];
     protected $hidden = ["cando_data"];
     protected $casts = ["cando_data" => "array"];
     public function team()
@@ -15,11 +16,8 @@ class JobsPosition extends Model
         return $this->belongsTo(Team::class, "team_id");
     }
 
-    public function getCoverAttribute($value)
+    public function getCoverUrlAttribute()
     {
-        if ($value) {
-            return Storage::disk("s3")->url($value);
-        }
-        return null;
+        return $this->cover ? Storage::disk("s3")->url($this->cover) : null;
     }
 }

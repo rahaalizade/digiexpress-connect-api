@@ -7,13 +7,11 @@ use Illuminate\Support\Facades\Storage;
 
 class Slider extends Model
 {
+    protected $appends = ["image_url"];
     protected $fillable = ["image"];
 
-    public function getImageAttribute($value)
+    public function getImageUrlAttribute()
     {
-        if ($value) {
-            return Storage::disk("s3")->url($value);
-        }
-        return null;
+        return $this->image ? Storage::disk("s3")->url($this->image) : null;
     }
 }
