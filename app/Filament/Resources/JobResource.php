@@ -4,7 +4,7 @@ namespace App\Filament\Resources;
 
 use App\Filament\Resources\JobResource\Pages;
 use App\Filament\Resources\JobResource\Widgets\StatsOverview;
-use App\Models\JobsPosition;
+use App\Models\JobPosition;
 use App\Models\Team;
 use Filament\Forms;
 use Filament\Forms\Form;
@@ -14,7 +14,7 @@ use Filament\Tables\Table;
 
 class JobResource extends Resource
 {
-    protected static ?string $model = JobsPosition::class;
+    protected static ?string $model = JobPosition::class;
 
     protected static ?string $navigationIcon = 'heroicon-o-briefcase';
 
@@ -37,8 +37,7 @@ class JobResource extends Resource
                         Forms\Components\Grid::make(1)->schema([
                             Forms\Components\FileUpload::make("cover")
                                 ->visibility("private")
-                                ->disk("s3")
-                                ->required(),
+                                ->disk("s3"),
                             Forms\Components\Select::make("team_id")->label("Team")
                                 ->options(Team::all()->pluck('name', 'id'))->required()->searchable(),
                             Forms\Components\TextInput::make("cando_url")->label("Cando Link")->required()

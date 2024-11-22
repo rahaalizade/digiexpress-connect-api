@@ -40,6 +40,7 @@ Route::group(['prefix' => 'v1'], function () {
 
     Route::group(['prefix' => 'jobs'], function () {
         // Searchable and team
+        Route::get("/", [JobsController::class, "allList"]);
         Route::get("{team}/jobs", [JobsController::class, "list"]);
         Route::get("{job}", [JobsController::class, "get"]);
     });

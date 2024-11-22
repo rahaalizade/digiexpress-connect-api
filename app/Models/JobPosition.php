@@ -5,7 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Storage;
 
-class JobsPosition extends Model
+class JobPosition extends Model
 {
     protected $table = 'job_positions';
     protected $appends = ['cover_url'];

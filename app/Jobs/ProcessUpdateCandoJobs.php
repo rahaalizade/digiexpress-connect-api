@@ -3,7 +3,7 @@
 namespace App\Jobs;
 
 use App\Exceptions\CandoException;
-use App\Models\JobsPosition;
+use App\Models\JobPosition;
 use App\Models\Team;
 use App\Services\CandoService;
 
@@ -51,9 +51,9 @@ class ProcessUpdateCandoJobs
                 if (!$jData){
                     return [];
                 }
-                $j = JobsPosition::where("cando_id", $job["id"])->first();
+                $j = JobPosition::where("cando_id", $job["id"])->first();
                 if (!$j) {
-                    $j = new JobsPosition();
+                    $j = new JobPosition();
                 }
                 $department = Team::where("cando_id", @$jData["department"]["id"])->first();
                 if ($department){

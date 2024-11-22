@@ -11,7 +11,7 @@ class Team extends Model
 
     public function jobs()
     {
-        return $this->hasMany(JobsPosition::class);
+        return $this->hasMany(JobPosition::class);
     }
 
     public function galleries()
