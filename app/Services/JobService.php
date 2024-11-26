@@ -18,9 +18,9 @@ class JobService extends InternalService
             throw new \InvalidArgumentException('Invalid input parameters');
         }
 
-        $list = JobPosition::where("active", 1)->with("team");
+        $list = JobPosition::where(["active" => 1, "visible" => true])->with("team");
         if ($q) {
-            $list->where(function($query) use ($q) {
+            $list->where(function ($query) use ($q) {
                 $query->where("name", "like", "%" . $q . "%")
                     ->orWhere("name_en", "like", "%" . $q . "%")
                     ->orWhere("body", "like", "%" . $q . "%")

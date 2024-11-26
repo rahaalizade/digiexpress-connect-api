@@ -3,6 +3,8 @@
 use App\Http\Controllers\DynamicController;
 use App\Http\Controllers\GalleryController;
 use App\Http\Controllers\JobsController;
+use App\Http\Controllers\PodcastController;
+use App\Http\Controllers\PostController;
 use App\Http\Controllers\SliderController;
 use App\Http\Controllers\TeamController;
 use Illuminate\Http\Request;
@@ -26,6 +28,7 @@ Route::group(['prefix' => 'v1'], function () {
     Route::group(['prefix' => 'gallery'], function () {
         Route::get("list", [GalleryController::class, "list"]); // [X] //
         Route::get("{gallery}", [GalleryController::class, "get"]); // [X] //
+        Route::post("{gallery}/like", [GalleryController::class, "like"])->middleware('throttle:10,1');
     });
 
     Route::group(['prefix' => 'slider'], function () {
@@ -47,13 +50,15 @@ Route::group(['prefix' => 'v1'], function () {
 
     Route::group(['prefix' => 'podcast'], function () {
         // Searchable and team
-        Route::get("list", [GalleryController::class, "list"]);
-        Route::get("{podcast}", [GalleryController::class, "list"]);
+        Route::get("list", [PodcastController::class, "list"]);
+        Route::get("{podcast}", [PodcastController::class, "get"]);
+        Route::post("{podcast}/like", [PodcastController::class, "like"])->middleware('throttle:10,1');
     });
 
     Route::group(['prefix' => 'blog'], function () {
         // Searchable and team
-        Route::get("list", [GalleryController::class, "list"]);
-        Route::get("{post}", [GalleryController::class, "list"]);
+        Route::get("list", [PostController::class, "list"]);
+        Route::get("{post}", [PostController::class, "get"]);
+        Route::post("{post}/like", [PostController::class, "like"])->middleware('throttle:like');
     });
 });
