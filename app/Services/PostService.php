@@ -36,7 +36,7 @@ class PostService extends InternalService
         if ($team_id) {
             $list->where("team_id", $team_id);
         }
-        return $list->simplePaginate(20);
+        return $list->paginate(20);
     }
 
     public function getOne($id)

@@ -31,7 +31,7 @@ class GalleryService extends InternalService
         if ($team_id) {
             $list->where("team_id", $team_id);
         }
-        return $list->simplePaginate(50);
+        return $list->paginate(50);
     }
 
     public function getOne($id)
