@@ -41,6 +41,6 @@ class TeamService extends InternalService
             throw new \InvalidArgumentException('Invalid ID');
         }
 
-        return Team::find($id);
+        return Team::with("team")->find($id);
     }
 }
