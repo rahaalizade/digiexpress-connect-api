@@ -26,10 +26,8 @@ class PostService extends InternalService
         }]);
         if ($q) {
             $list->where(function ($query) use ($q) {
-                $query->where("name", "like", "%" . $q . "%")
-                    ->orWhere("name_en", "like", "%" . $q . "%")
-                    ->orWhere("body", "like", "%" . $q . "%")
-                    ->orWhere("description", "like", "%" . $q . "%");
+                $query->where("title", "like", "%" . $q . "%")
+                    ->orWhere("body", "like", "%" . $q . "%");
             });
         }
 
