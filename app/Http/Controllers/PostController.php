@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use App\Services\JobService;
 use App\Services\PostService;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
@@ -19,9 +18,15 @@ class PostController extends Controller
 
     public function list(Request $request)
     {
+        /*
+         * 11 Default
+         * 33 Sort By CreatedAt
+         * 44 Sort By Views
+         * 55 Sort By Like
+         */
         $validator = Validator::make(
             $request->all(),
-            ['q' => 'nullable|string|max:255', 'team_id' => 'nullable|integer']
+            ['q' => 'nullable|string|max:255', 'team_id' => 'nullable|integer', 'sort' => 'nullable|string|in:11,33,44,55']
         );
 
         if ($validator->fails()) {
@@ -30,7 +35,7 @@ class PostController extends Controller
 
         return Response::Success("Post list",
             $this->post_service->getPostsWithQuery(
-                $request->get("q"), $request->get("team_id")
+                $request->get("q"), $request->get("team_id"), $request->get("sort")
             ));
     }
 

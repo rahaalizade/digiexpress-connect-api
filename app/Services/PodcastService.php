@@ -8,11 +8,11 @@ use Illuminate\Support\Facades\Validator;
 
 class PodcastService extends InternalService
 {
-    public function getPostsWithQuery($q = null, $team_id = null)
+    public function getPostsWithQuery($q = null, $team_id = null, $sort = null)
     {
         $validator = Validator::make(
-            ['q' => $q, 'team_id' => $team_id],
-            ['q' => 'nullable|string|max:255', 'team_id' => 'nullable|integer']
+            ['q' => $q, 'team_id' => $team_id, 'sort' => $sort],
+            ['q' => 'nullable|string|max:255', 'team_id' => 'nullable|integer', 'sort' => 'nullable|string|in:11,33,44,55']
         );
 
         if ($validator->fails()) {
@@ -33,6 +33,22 @@ class PodcastService extends InternalService
 
         if ($team_id) {
             $list->where("team_id", $team_id);
+        }
+
+        if ($sort) {
+            switch ($sort) {
+                case 33:
+                    $list->orderBy("created_at", "desc");
+                    break;
+                case 44:
+                    $list->orderBy("views", "desc");
+                    break;
+                case 55:
+                    $list->orderBy("likes", "desc");
+                    break;
+                default:
+                    break;
+            }
         }
         return $list->paginate(20);
     }
