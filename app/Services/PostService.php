@@ -2,7 +2,6 @@
 
 namespace App\Services;
 
-use App\Models\JobPosition;
 use App\Models\Post;
 use Illuminate\Support\Facades\Validator;
 
@@ -20,7 +19,7 @@ class PostService extends InternalService
         }
 
         $list = Post::where("published", true)->with(["team" => function ($query) {
-            $query->select("id", "name","cover");
+            $query->select("id", "name", "cover");
         }, "author" => function ($query) {
             $query->select("id", "name");
         }]);
@@ -59,11 +58,15 @@ class PostService extends InternalService
         if (!is_numeric($id)) {
             throw new \InvalidArgumentException('Invalid ID');
         }
-        return Post::where("published", true)->with(["team" => function ($query) {
-            $query->select("id", "name","cover");
+        $post = Post::where("published", true)->with(["team" => function ($query) {
+            $query->select("id", "name", "cover");
         }, "author" => function ($query) {
             $query->select("id", "name");
         }])->find($id);
+
+        $post->related = $post->team->posts()->where("id", "!=", $id)->orderBy("id", "DESC")->get()->take(4);
+
+        return $post;
     }
 
     public function visit($post_id)
