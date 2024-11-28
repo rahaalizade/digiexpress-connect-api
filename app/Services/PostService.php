@@ -64,7 +64,8 @@ class PostService extends InternalService
             $query->select("id", "name");
         }])->find($id);
 
-        $post->related = $post->team->posts()->where("id", "!=", $id)->orderBy("id", "DESC")->get()->take(4);
+        $post->related = $post->team->posts()->where("id", "!=", $id)->where("published", true)
+            ->orderBy("id", "DESC")->get()->take(4);
 
         return $post;
     }
