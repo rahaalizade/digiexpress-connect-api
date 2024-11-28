@@ -58,9 +58,19 @@ class PodcastService extends InternalService
         if (!is_numeric($id)) {
             throw new \InvalidArgumentException('Invalid ID');
         }
-        return Podcast::where("published", true)->with(["team" => function ($query) {
+
+        $podcast = Podcast::where("published", true)->with(["team" => function ($query) {
             $query->select("id", "name","cover");
         }])->find($id);
+
+        $podcast->related = $podcast->team->podcasts()->where("id", "!=", $id)->where("published", true)
+            ->orderBy("id", "DESC")->with(["team" => function ($query) {
+                $query->select("id", "name", "cover");
+            }, "author" => function ($query) {
+                $query->select("id", "name");
+            }])->get()->take(4);
+
+        return $podcast;
     }
 
     public function visit($post_id)

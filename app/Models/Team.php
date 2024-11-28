@@ -24,6 +24,11 @@ class Team extends Model
         return $this->hasMany(Post::class);
     }
 
+    public function podcasts()
+    {
+        return $this->hasMany(Podcast::class);
+    }
+
     public function getCoverUrlAttribute()
     {
         return $this->cover ? Storage::disk('s3')->url($this->cover) : null;
