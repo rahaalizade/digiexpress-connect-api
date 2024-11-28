@@ -36,6 +36,12 @@ class PostResource extends Resource
                                 ->label('Content')
                                 ->required()
                                 ->placeholder('Enter the content of the post'),
+                            Forms\Components\RichEditor::make('summary')
+                                ->hint("Max 400 characters")
+                                ->maxLength(400)
+                                ->label('Overview (Summary)')
+                                ->required()
+                                ->placeholder('A summary of the post to show on the lists'),
                         ]),
                     ])->columnSpan(5),
                     Forms\Components\Grid::make()->schema([
@@ -64,7 +70,7 @@ class PostResource extends Resource
                         'success' => 'Published',
                         'warning' => 'Draft',
                     ])->toggleable(),
-                Tables\Columns\TextColumn::make("body")->html()->limit(30)->searchable(),
+                Tables\Columns\TextColumn::make("summary")->html()->limit(30)->searchable(),
                 Tables\Columns\TextColumn::make("team.name")->label("Team"),
             ])
             ->filters([

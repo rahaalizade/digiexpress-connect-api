@@ -39,6 +39,12 @@ class PodcastResource extends Resource
                                 ->label('Content')
                                 ->required()
                                 ->placeholder('Enter the content of the post'),
+                            Forms\Components\RichEditor::make('summary')
+                                ->hint("Max 400 characters")
+                                ->maxLength(400)
+                                ->label('Overview (Summary)')
+                                ->required()
+                                ->placeholder('A summary of the podcast to show on the lists'),
                             Forms\Components\Textarea::make("embed")
                                 ->label("Embed")
                                 ->hint("Paste PodBean embed code here")
