@@ -13,6 +13,8 @@ class Section extends Model
             "FOOTER_LINK_B" => "Footer Link B",
             "BENEFITS" => "Our Benefits",
             "HIRING_PROCESS" => "Hiring Process",
+            "VALUES" => "Values Section",
+            "OUR_CULTURE" => "Our Culture",
         ],
         Page::TEXT => [
             "HERO_INFO" => "HERO INFO",
@@ -23,8 +25,6 @@ class Section extends Model
             "FOOTER_B_LINKS" => "FOOTER B LINKS",
         ],
         Page::HOME => [
-            "VALUES" => "Values Section",
-            "OUR_CULTURE" => "Our Culture",
             "UNDER_TEAMS_BANNERS" => "Under Teams Banners",
             "UNDER_JOBS_BANNERS" => "Under Jobs Banners",
             "FAQ" => "FAQ",
