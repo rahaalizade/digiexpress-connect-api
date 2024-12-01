@@ -23,9 +23,9 @@ class TeamService extends InternalService
         $list = Team::where("visible", true);
         if ($q) {
             $list->where(function($query) use ($q) {
-                $query->where("name", "like", "%" . $q . "%")
-                    ->orWhere("name_en", "like", "%" . $q . "%")
-                    ->orWhere("description", "like", "%" . $q . "%");
+                $query->where("name", "ilike", "%" . $q . "%")
+                    ->orWhere("name_en", "ilike", "%" . $q . "%")
+                    ->orWhere("description", "ilike", "%" . $q . "%");
             });
         }
 

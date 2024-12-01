@@ -23,8 +23,8 @@ class GalleryService extends InternalService
         }]);
         if ($q) {
             $list->where(function ($query) use ($q) {
-                $query->where("title", "like", "%" . $q . "%")
-                    ->orWhere("description", "like", "%" . $q . "%");
+                $query->where("title", "ilike", "%" . $q . "%")
+                    ->orWhere("description", "ilike", "%" . $q . "%");
             });
         }
 
