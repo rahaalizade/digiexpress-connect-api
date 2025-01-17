@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\DynamicController;
+use App\Http\Controllers\FormController;
 use App\Http\Controllers\GalleryController;
 use App\Http\Controllers\JobsController;
 use App\Http\Controllers\PodcastController;
@@ -60,5 +61,16 @@ Route::group(['prefix' => 'v1'], function () {
         Route::get("list", [PostController::class, "list"]);
         Route::get("{post}", [PostController::class, "get"]);
         Route::post("{post}/like", [PostController::class, "like"])->middleware('throttle:like');
+    });
+
+    Route::group(['prefix' => 'file'], function () {
+        Route::post('upload', [DynamicController::class, 'upload']);
+    });
+
+    Route::group(['prefix' => 'form'], function () {
+        Route::get('{slug}',
+            [FormController::class, 'getBySlug']);
+        Route::post('{slug}/submit',
+            [FormController::class, 'submit']);
     });
 });
