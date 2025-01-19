@@ -23,6 +23,7 @@ class Form extends Model
 
     public function getImageUrlAttribute()
     {
-        return $this->image ? Storage::disk('s3')->url($this->image) : null;
+        return $this->image ? Storage::disk('s3')->temporaryUrl($this->image, now()->addMinutes(5))
+            : null;
     }
 }
