@@ -35,10 +35,10 @@ class TeamsResource extends Resource
                     ]),
                 ])->columns(1),
                 Forms\Components\Fieldset::make("Team Information")->schema([
-                    Forms\Components\TextInput::make("manager_name")->required(),
-                    Forms\Components\TextInput::make("manager_position")->required(),
+                    Forms\Components\TextInput::make("manager_name"),
+                    Forms\Components\TextInput::make("manager_position"),
                     Forms\Components\FileUpload::make("manager_image")
-                        ->visibility("private")->disk("s3")->required(),
+                        ->visibility("private")->disk("s3"),
                 ]),
                 Forms\Components\Toggle::make("visible")->label("Visible to users")
             ]);
