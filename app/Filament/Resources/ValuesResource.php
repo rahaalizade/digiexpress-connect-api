@@ -43,7 +43,7 @@ class ValuesResource extends Resource
         return $table
             ->query(function () {
                 return Dynamic::query()
-                    ->where('page', 'HOME')
+                    ->where('page', 'GENERAL')
                     ->where('section', 'VALUES');
             })
             ->columns([
