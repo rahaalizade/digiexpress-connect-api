@@ -28,7 +28,7 @@ class ValuesResource extends Resource
                     Forms\Components\Split::make([
                         Forms\Components\Grid::make(1)->schema([
                             Forms\Components\TextInput::make("title")->required(),
-                            Forms\Components\Textarea::make("description")->required(),
+                            Forms\Components\Textarea::make("description"),
                         ]),
                         Forms\Components\Grid::make(1)->schema([
                             Forms\Components\FileUpload::make("image")->visibility("private")->disk("s3")->required(),
