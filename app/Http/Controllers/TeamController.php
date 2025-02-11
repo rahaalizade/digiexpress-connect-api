@@ -29,7 +29,7 @@ class TeamController extends Controller
             return Response::Failed("Invalid input parameters", 400);
         }
 
-        return Response::Success("Team list", $this->team_service->getPostsWithQuery($request->get("q"), $request->get("team_id")));
+        return Response::Success("Team list", $this->team_service->getTeamsWithQuery($request->get("q"), $request->get("team_id")));
     }
 
     public function get($team)

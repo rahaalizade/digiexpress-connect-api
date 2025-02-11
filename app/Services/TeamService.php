@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\Validator;
 
 class TeamService extends InternalService
 {
-    public function getPostsWithQuery($q = null, $team_id = null)
+    public function getTeamsWithQuery($q = null, $team_id = null)
     {
         $validator = Validator::make(
             ['q' => $q, 'team_id' => $team_id],
@@ -32,7 +32,7 @@ class TeamService extends InternalService
         if ($team_id) {
             $list->where("team_id", $team_id);
         }
-        return $list->get();
+        return $list->sortBy("priority", "ASC")->get();
     }
 
     public function getOne($id)
