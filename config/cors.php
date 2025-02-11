@@ -17,9 +17,20 @@ return [
 
     'paths' => ['api/*', 'sanctum/csrf-cookie'],
 
-    'allowed_methods' => ['*'],
+    'allowed_methods' => [
+        'GET',
+        'POST',
+        'PUT',
+        'PATCH',
+        'DELETE',
+        'OPTIONS',
+    ],
 
-    'allowed_origins' => ['*'],
+    'allowed_origins' => [
+        "digiexpress.ir",
+        "careers.digiexpress.ir",
+        "careers-test.digiexpress.ir",
+    ],
 
     'allowed_origins_patterns' => [],
 
@@ -30,5 +41,4 @@ return [
     'max_age' => 0,
 
     'supports_credentials' => false,
-
 ];
