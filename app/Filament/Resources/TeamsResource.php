@@ -37,6 +37,10 @@ class TeamsResource extends Resource
                 Forms\Components\Fieldset::make("Team Information")->schema([
                     Forms\Components\TextInput::make("manager_name"),
                     Forms\Components\TextInput::make("manager_position"),
+                    Forms\Components\TextInput::make("priority")
+                        ->prefixIcon("heroicon-o-bars-arrow-down")
+                        ->hint("Higher priority will be shown first")
+                        ->numeric(),
                     Forms\Components\FileUpload::make("manager_image")
                         ->visibility("private")->disk("s3"),
                 ]),
@@ -54,6 +58,7 @@ class TeamsResource extends Resource
                 Tables\Columns\TextColumn::make("manager_name"),
                 Tables\Columns\TextColumn::make("manager_position"),
                 Tables\Columns\ImageColumn::make("manager_image")->visibility("private")->disk("s3"),
+                Tables\Columns\TextInputColumn::make("priority"),
             ])
             ->filters([
                 //

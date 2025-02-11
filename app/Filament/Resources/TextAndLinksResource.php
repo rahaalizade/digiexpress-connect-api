@@ -13,8 +13,6 @@ use Filament\Forms\Form;
 use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Table;
-use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\SoftDeletingScope;
 
 class TextAndLinksResource extends Resource
 {
@@ -46,6 +44,12 @@ class TextAndLinksResource extends Resource
                             Forms\Components\TextInput::make("link")->default("#"),
                         ]),
                     ]),
+                    Forms\Components\Split::make([
+                        Forms\Components\TextInput::make("priority")
+                            ->prefixIcon("heroicon-o-bars-arrow-down")
+                            ->hint("Higher priority will be shown first")
+                            ->numeric(),
+                    ]),
                 ])->columns(1),
             ]);
     }
@@ -63,6 +67,7 @@ class TextAndLinksResource extends Resource
                 Tables\Columns\TextColumn::make("title"),
                 Tables\Columns\TextColumn::make("description")->html(),
                 Tables\Columns\TextColumn::make("link"),
+                Tables\Columns\TextInputColumn::make("priority"),
             ])
             ->filters([
                 //

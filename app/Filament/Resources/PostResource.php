@@ -24,9 +24,16 @@ class PostResource extends Resource
             ->schema([
                 Forms\Components\Split::make([
                     Forms\Components\Section::make("Post Information")->schema([
-                        Forms\Components\FileUpload::make("cover")
-                            ->visibility("private")
-                            ->disk("s3"),
+                        Forms\Components\Split::make([
+                            Forms\Components\FileUpload::make("cover")
+                                ->visibility("private")
+                                ->disk("s3")
+                                ->hint("Recommended ratio: 20 : 7"),
+                            Forms\Components\FileUpload::make("secondary_cover")
+                                ->visibility("private")
+                                ->disk("s3")
+                                ->hint("Recommended ratio: 25 : 14"),
+                        ]),
                         Forms\Components\Grid::make(1)->schema([
                             Forms\Components\TextInput::make('title')
                                 ->label('Title')

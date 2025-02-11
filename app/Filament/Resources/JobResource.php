@@ -58,6 +58,10 @@ class JobResource extends Resource
                     ])->default("both")->required(),
                 ]),
                 Forms\Components\Fieldset::make("Position Special Information")->schema([
+                    Forms\Components\TextInput::make("priority")
+                        ->prefixIcon("heroicon-o-bars-arrow-down")
+                        ->hint("Higher priority will be shown first")
+                        ->numeric(),
                     Forms\Components\Toggle::make("active")->label("Is this position active?"),
                     Forms\Components\Toggle::make("visible")->label("Visible to users")
                 ]),
@@ -72,6 +76,7 @@ class JobResource extends Resource
                 Tables\Columns\TextColumn::make("team.name")->label("Team"),
                 Tables\Columns\TextColumn::make("name_en"),
                 Tables\Columns\TextColumn::make("level"),
+                Tables\Columns\TextInputColumn::make("priority"),
                 Tables\Columns\ToggleColumn::make("active"),
             ])
             ->filters([
