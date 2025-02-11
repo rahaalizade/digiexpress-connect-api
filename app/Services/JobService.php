@@ -31,7 +31,7 @@ class JobService extends InternalService
         if ($team_id) {
             $list->where("team_id", $team_id);
         }
-        return $list->sortBy("priority", "ASC")->get();
+        return $list->orderBy("priority", "ASC")->get();
     }
 
     public function getOne($id)
