@@ -63,7 +63,7 @@ class TextAndLinksResource extends Resource
                     ->whereIn('section', array_keys(Section::ALL_SECTIONS[Page::TEXT]));
             })
             ->columns([
-                Tables\Columns\TextColumn::make("section"),
+                Tables\Columns\TextColumn::make("section")->badge()->color('success'),
                 Tables\Columns\TextColumn::make("title"),
                 Tables\Columns\TextColumn::make("description")
                     ->limit(50)
@@ -72,7 +72,9 @@ class TextAndLinksResource extends Resource
                 Tables\Columns\TextInputColumn::make("priority"),
             ])
             ->filters([
-                //
+                Tables\Filters\SelectFilter::make('section')
+                    ->options(Section::ALL_SECTIONS[Page::TEXT])
+                    ->label('Section'),
             ])
             ->actions([
                 Tables\Actions\EditAction::make(),
