@@ -39,7 +39,7 @@ class TeamsResource extends Resource
                     Forms\Components\TextInput::make("manager_position"),
                     Forms\Components\TextInput::make("priority")
                         ->prefixIcon("heroicon-o-bars-arrow-down")
-                        ->hint("Higher priority will be shown first")
+                        ->hint("Lower priority will be shown first")
                         ->numeric(),
                     Forms\Components\FileUpload::make("manager_image")
                         ->visibility("private")->disk("s3"),

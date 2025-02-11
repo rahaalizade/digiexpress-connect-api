@@ -21,7 +21,9 @@ class DynamicController extends Controller
             return Response::Failed("Page Not Found", [], 404);
         }
 
-        $dynamics = Dynamic::where("page", $page)->orWhereIn("page", [Page::TEXT, Page::GENERAL])->get();
+        $dynamics = Dynamic::where("page", $page)->orWhereIn("page", [Page::TEXT, Page::GENERAL])
+            ->orderBy("priority", "ASC")
+            ->get();
         $banners = Banner::where("page", $page)->get();
         $slider = Slider::where("page", $page)->get();
 

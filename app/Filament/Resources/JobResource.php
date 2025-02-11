@@ -60,7 +60,7 @@ class JobResource extends Resource
                 Forms\Components\Fieldset::make("Position Special Information")->schema([
                     Forms\Components\TextInput::make("priority")
                         ->prefixIcon("heroicon-o-bars-arrow-down")
-                        ->hint("Higher priority will be shown first")
+                        ->hint("Lower priority will be shown first")
                         ->numeric(),
                     Forms\Components\Toggle::make("active")->label("Is this position active?"),
                     Forms\Components\Toggle::make("visible")->label("Visible to users")
