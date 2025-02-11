@@ -65,7 +65,9 @@ class TextAndLinksResource extends Resource
             ->columns([
                 Tables\Columns\TextColumn::make("section"),
                 Tables\Columns\TextColumn::make("title"),
-                Tables\Columns\TextColumn::make("description")->html(),
+                Tables\Columns\TextColumn::make("description")
+                    ->limit(50)
+                    ->html(),
                 Tables\Columns\TextColumn::make("link"),
                 Tables\Columns\TextInputColumn::make("priority"),
             ])
