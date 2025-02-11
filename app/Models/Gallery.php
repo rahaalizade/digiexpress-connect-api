@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\Storage;
 
 class Gallery extends Model
 {
-    protected $appends = ['image_url'];
+    protected $appends = ['image_url', 'cover_url'];
 
     public function team()
     {
@@ -18,5 +18,10 @@ class Gallery extends Model
     public function getImageUrlAttribute()
     {
         return $this->image ? Storage::disk('s3')->url($this->image) : null;
+    }
+
+    public function getCoverUrlAttribute()
+    {
+        return $this->cover ? Storage::disk('s3')->url($this->cover) : null;
     }
 }
