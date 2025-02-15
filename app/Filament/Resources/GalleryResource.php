@@ -43,10 +43,20 @@ class GalleryResource extends Resource
                     "video" => "Video",
                 ])->default("image")->required(),
                 Forms\Components\FileUpload::make("image")
+                    ->image()
+                    ->imageEditor()
+                    ->imageEditorAspectRatios([
+                        '1:1',
+                    ])
                     ->visibility("private")
                     ->disk("s3")
                     ->required(),
                 Forms\Components\FileUpload::make("cover")
+                    ->image()
+                    ->imageEditor()
+                    ->imageEditorAspectRatios([
+                        '1:1',
+                    ])
                     ->visibility("private")
                     ->disk("s3"),
                 Forms\Components\Select::make("ratio")->options([
