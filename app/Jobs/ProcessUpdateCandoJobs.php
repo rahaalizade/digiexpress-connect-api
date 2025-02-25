@@ -48,6 +48,7 @@ class ProcessUpdateCandoJobs
         $candoIds = [];
         if (@$jobs["data"]) {
             foreach ($jobs["data"]["jobs"] as $job) {
+                $candoIds[] = @$job["id"];
                 $jData = @$this->service->GetJob($job["id"])["data"];
                 if (!$jData){
                     return [];
@@ -72,7 +73,6 @@ class ProcessUpdateCandoJobs
                     $j->body = @$jData["description"];
                     $j->save();
                 }
-                $candoIds[] = @$job["id"];
             }
             foreach (JobPosition::all() as $dkxJob) {
                 if (!in_array($dkxJob->cando_id, $candoIds)) {
