@@ -45,6 +45,7 @@ class ProcessUpdateCandoJobs
         }
 
         $jobs = $this->service->GetJobsList();
+        $candoIds = [];
         if (@$jobs["data"]) {
             foreach ($jobs["data"]["jobs"] as $job) {
                 $jData = @$this->service->GetJob($job["id"])["data"];
@@ -70,6 +71,13 @@ class ProcessUpdateCandoJobs
                     $j->age = @$jData["minAge"] . " - " . @$jData["maxAge"];
                     $j->body = @$jData["description"];
                     $j->save();
+                }
+                $candoIds[] = @$job["id"];
+            }
+            foreach (JobPosition::all() as $dkxJob) {
+                if (!in_array($dkxJob->cando_id, $candoIds)) {
+                    $dkxJob->active = false;
+                    $dkxJob->save();
                 }
             }
         } else {
