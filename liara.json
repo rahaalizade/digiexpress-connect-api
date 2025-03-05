@@ -1,5 +1,5 @@
 {
-  "app": "career-api",
+  "app": "connect-api",
   "port": 3000,
   "build": {
     "location": "iran"
