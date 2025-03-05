@@ -5,14 +5,11 @@ namespace App\Filament\Resources;
 use App\Filament\Resources\OperationsResource\Pages;
 use App\Filament\Resources\OperationsResource\RelationManagers;
 use App\Models\Operation;
-use App\Models\Operations;
 use Filament\Forms;
 use Filament\Forms\Form;
 use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Table;
-use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\SoftDeletingScope;
 
 class OperationsResource extends Resource
 {
@@ -24,7 +21,37 @@ class OperationsResource extends Resource
     {
         return $form
             ->schema([
-                //
+                Forms\Components\Fieldset::make("Title & Description")->schema([
+                    Forms\Components\Split::make([
+                        Forms\Components\Grid::make(1)->schema([
+                            Forms\Components\TextInput::make("title")->required(),
+                            Forms\Components\RichEditor::make("description")->required(),
+                        ]),
+                        Forms\Components\Grid::make(1)->schema([
+                            Forms\Components\Repeater::make('buttons')
+                                ->schema([
+                                    Forms\Components\TextInput::make('name')->required(),
+                                    Forms\Components\TextInput::make('link')->required()->default("#"),
+                                    Forms\Components\Select::make('type')
+                                        ->options([
+                                            'filled' => 'Filled (Primary)',
+                                            'outline' => 'Outline (Bordered)',
+                                        ])
+                                        ->default('filled')
+                                        ->searchable()
+                                        ->required(),
+                                ])
+                                ->columns(2),
+                            Forms\Components\Repeater::make('extra')
+                                ->label("FAQ")
+                                ->schema([
+                                    Forms\Components\TextInput::make('title')->required(),
+                                    Forms\Components\Textarea::make('description')->required(),
+                                ])
+                                ->columns(1)
+                        ]),
+                    ]),
+                ])->columns(1),
             ]);
     }
 

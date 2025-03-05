@@ -15,7 +15,8 @@ return new class extends Migration
             $table->id();
             $table->string('title');
             $table->text('description');
-            $table->string('cover');
+            $table->string('cover')->nullable();
+            $table->string('video')->nullable();
             $table->string('slug')->unique();
             $table->json("buttons")->nullable();
             $table->json("extra")->nullable();
