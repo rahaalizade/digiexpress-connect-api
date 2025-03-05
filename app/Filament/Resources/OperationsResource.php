@@ -10,6 +10,7 @@ use Filament\Forms\Form;
 use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Table;
+use Illuminate\Support\Str;
 
 class OperationsResource extends Resource
 {
@@ -24,8 +25,17 @@ class OperationsResource extends Resource
                 Forms\Components\Fieldset::make("Title & Description")->schema([
                     Forms\Components\Split::make([
                         Forms\Components\Grid::make(1)->schema([
+                            Forms\Components\Select::make('categories')
+                                ->relationship('categories', 'name')
+                                ->multiple()
+                                ->required(),
                             Forms\Components\TextInput::make("title")->required(),
                             Forms\Components\RichEditor::make("description")->required(),
+                            Forms\Components\TextInput::make('slug')
+                                ->default(Str::random(10))
+                                ->hint("This will be used in the URL to access the form")
+                                ->required(),
+                            Forms\Components\FileUpload::make("video"),
                         ]),
                         Forms\Components\Grid::make(1)->schema([
                             Forms\Components\Repeater::make('buttons')
@@ -59,7 +69,9 @@ class OperationsResource extends Resource
     {
         return $table
             ->columns([
-                //
+                Tables\Columns\TextColumn::make("title")->searchable(),
+                Tables\Columns\TextColumn::make("description")->html()->limit(20)->searchable(),
+                Tables\Columns\TextColumn::make("slug"),
             ])
             ->filters([
                 //
