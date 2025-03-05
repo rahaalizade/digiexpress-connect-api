@@ -29,6 +29,10 @@ class OperationsResource extends Resource
                                 ->relationship('categories', 'name')
                                 ->multiple()
                                 ->required(),
+                            Forms\Components\TextInput::make("priority")
+                                ->prefixIcon("heroicon-o-bars-arrow-down")
+                                ->hint("Lower priority will be shown first")
+                                ->numeric(),
                             Forms\Components\TextInput::make("title")->required(),
                             Forms\Components\RichEditor::make("description")->required(),
                             Forms\Components\TextInput::make('slug')
@@ -72,6 +76,7 @@ class OperationsResource extends Resource
                 Tables\Columns\TextColumn::make("title")->searchable(),
                 Tables\Columns\TextColumn::make("description")->html()->limit(20)->searchable(),
                 Tables\Columns\TextColumn::make("slug")->badge(),
+                Tables\Columns\TextInputColumn::make("priority"),
             ])
             ->filters([
                 //
