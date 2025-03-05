@@ -2,22 +2,24 @@
 
 namespace App\Filament\Resources;
 
-use App\Filament\Resources\HiringProcessResource\Pages;
-use App\Filament\Resources\HiringProcessResource\RelationManagers;
+use App\Filament\Resources\ServicesResource\Pages;
+use App\Filament\Resources\ServicesResource\RelationManagers;
 use App\Models\Dynamic;
-use App\Models\HiringProcess;
 use App\Models\Page;
+use App\Models\Services;
 use Filament\Forms;
 use Filament\Forms\Form;
 use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\SoftDeletingScope;
 
-class HiringProcessResource extends Resource
+class ServicesResource extends Resource
 {
     protected static ?string $model = Dynamic::class;
-    protected static ?string $navigationIcon = 'heroicon-o-map';
-    protected static ?string $modelLabel = 'Hiring Process';
+    protected static ?string $navigationIcon = 'heroicon-o-paper-airplane';
+    protected static ?string $modelLabel = 'Services';
     protected static ?string $navigationGroup = 'Homepage & General';
 
     public static function form(Form $form): Form
@@ -28,10 +30,19 @@ class HiringProcessResource extends Resource
                     Forms\Components\Split::make([
                         Forms\Components\Grid::make(1)->schema([
                             Forms\Components\TextInput::make("title")->required(),
-                            Forms\Components\TextInput::make("priority")->numeric(true)->default(0)->required(),
+                            Forms\Components\TextInput::make("link")->default("#")
+                            ->hint("use /sample for internal links, and https://www.digikala.com for external links!"),
+                            Forms\Components\TextInput::make("priority")
+                                ->prefixIcon("heroicon-o-bars-arrow-down")
+                                ->hint("Lower priority will be shown first")
+                                ->default(1)
+                                ->numeric(),
                         ]),
                         Forms\Components\Grid::make(1)->schema([
-                            Forms\Components\FileUpload::make("image")->visibility("private")->disk("s3")->required(),
+                            Forms\Components\FileUpload::make("image")
+                                ->hint("1:1 and 40px * 40px preferred.")
+                                ->visibility("private")->disk("s3")->required(),
+                            Forms\Components\ColorPicker::make("color")->default("#223F99"),
                         ]),
                     ]),
                 ])->columns(1),
@@ -43,12 +54,12 @@ class HiringProcessResource extends Resource
         return $table
             ->query(function () {
                 return Dynamic::query()
-                    ->where('page', Page::GENERAL)
-                    ->where('section', 'HIRING_PROCESS');
+                    ->where('page', Page::HOME)
+                    ->where('section', 'OUR_CULTURE');
             })
             ->columns([
                 Tables\Columns\TextColumn::make("title"),
-                Tables\Columns\TextInputColumn::make("priority"),
+                Tables\Columns\TextColumn::make("description"),
                 Tables\Columns\ImageColumn::make("image")->visibility("private")->disk("s3"),
             ])
             ->filters([
@@ -64,7 +75,6 @@ class HiringProcessResource extends Resource
             ]);
     }
 
-
     public static function getRelations(): array
     {
         return [
@@ -75,9 +85,9 @@ class HiringProcessResource extends Resource
     public static function getPages(): array
     {
         return [
-            'index' => Pages\ListHiringProcesses::route('/'),
-            'create' => Pages\CreateHiringProcess::route('/create'),
-            'edit' => Pages\EditHiringProcess::route('/{record}/edit'),
+            'index' => Pages\ListServices::route('/'),
+            'create' => Pages\CreateServices::route('/create'),
+            'edit' => Pages\EditServices::route('/{record}/edit'),
         ];
     }
 }

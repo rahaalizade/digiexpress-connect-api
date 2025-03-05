@@ -29,6 +29,7 @@ class Section extends Model
         ],
         Page::HOME => [
             "TOP_SLIDER" => "Home Page Top Slider",
+            "SERVICES" => "Services",
             "UNDER_TEAMS_BANNERS" => "Under Teams Banners",
             "UNDER_JOBS_BANNERS" => "Under Jobs Banners",
             "FAQ" => "FAQ",
