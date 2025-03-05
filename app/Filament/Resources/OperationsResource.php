@@ -16,8 +16,8 @@ class OperationsResource extends Resource
 {
     protected static ?string $model = Operation::class;
 
-    protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
-
+    protected static ?string $navigationIcon = 'heroicon-o-arrow-path-rounded-square';
+    protected static ?string $navigationGroup = 'Operations';
     public static function form(Form $form): Form
     {
         return $form
@@ -71,7 +71,7 @@ class OperationsResource extends Resource
             ->columns([
                 Tables\Columns\TextColumn::make("title")->searchable(),
                 Tables\Columns\TextColumn::make("description")->html()->limit(20)->searchable(),
-                Tables\Columns\TextColumn::make("slug"),
+                Tables\Columns\TextColumn::make("slug")->badge(),
             ])
             ->filters([
                 //

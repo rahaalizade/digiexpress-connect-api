@@ -20,6 +20,7 @@ return new class extends Migration
             $table->string('slug')->unique();
             $table->json("buttons")->nullable();
             $table->json("extra")->nullable();
+            $table->integer('priority')->default(0);
             $table->timestamps();
         });
     }

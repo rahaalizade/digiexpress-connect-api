@@ -1,0 +1,47 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Services\OperationService;
+use App\Services\TeamService;
+use Illuminate\Http\Request;
+use Illuminate\Http\Response;
+use Illuminate\Support\Facades\Validator;
+
+class OperationController extends Controller
+{
+    protected OperationService $operation_service;
+
+    public function __construct()
+    {
+        $this->operation_service = new OperationService();
+    }
+
+    public function list(Request $request)
+    {
+        $validator = Validator::make(
+            $request->all(),
+            ['q' => 'nullable|string|max:255', 'team_id' => 'nullable|integer']
+        );
+
+        if ($validator->fails()) {
+            return Response::Failed("Invalid input parameters", 400);
+        }
+
+        return Response::Success("Team list", $this->operation_service->getOperationsWithQuery($request->get("q"), $request->get("team_id")));
+    }
+
+    public function get($team)
+    {
+        $validator = Validator::make(
+            ['team' => $team],
+            ['team' => 'required|integer']
+        );
+
+        if ($validator->fails()) {
+            return Response::Failed("Invalid input parameters", 400);
+        }
+
+        return Response::Success("Team", $this->operation_service->getOne($team));
+    }
+}
