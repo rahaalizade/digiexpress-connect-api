@@ -2,17 +2,18 @@
 
 namespace App\Services;
 
+use App\Models\Category;
 use App\Models\Operation;
 use App\Models\Team;
 use Illuminate\Support\Facades\Validator;
 
 class OperationService extends InternalService
 {
-    public function getOperationsWithQuery($q = null, $category_ids = null)
+    public function getOperationsWithQuery($q = null, $category_id = null)
     {
         $validator = Validator::make(
-            ['q' => $q, 'category_ids' => $category_ids],
-            ['q' => 'nullable|string|max:255', 'team_id' => 'nullable|array']
+            ['q' => $q, 'category_id' => $category_id],
+            ['q' => 'nullable|string|max:255', 'category_id' => 'nullable|integer']
         );
 
         if ($validator->fails()) {
@@ -22,18 +23,17 @@ class OperationService extends InternalService
         $list = Operation::query();
         if ($q) {
             $list->where(function ($query) use ($q) {
-                $query->where("name", "ilike", "%" . $q . "%")
-                    ->orWhere("name_en", "ilike", "%" . $q . "%")
+                $query->where("title", "ilike", "%" . $q . "%")
                     ->orWhere("description", "ilike", "%" . $q . "%");
             });
         }
+        if ($category_id) {
+            $categoryIds = is_array($category_id) ? $category_id : [$category_id];
 
-        if ($category_ids) {
-            $list->whereHas('categories', function ($query) use ($category_ids) {
-                $query->whereIn('id', $category_ids);
+            $list->whereHas('categories', function ($query) use ($categoryIds) {
+                $query->whereIn('categories.id', $categoryIds);
             });
         }
-
         return $list->orderBy("priority", "ASC")->get();
     }
 

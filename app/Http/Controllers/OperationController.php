@@ -21,14 +21,14 @@ class OperationController extends Controller
     {
         $validator = Validator::make(
             $request->all(),
-            ['q' => 'nullable|string|max:255', 'category_ids' => 'nullable|array']
+            ['q' => 'nullable|string|max:255', 'category_id' => 'nullable|integer']
         );
 
         if ($validator->fails()) {
             return Response::Failed("Invalid input parameters", 400);
         }
 
-        return Response::Success("Team list", $this->operation_service->getOperationsWithQuery($request->get("q"), $request->get("category_ids")));
+        return Response::Success("Operations list", $this->operation_service->getOperationsWithQuery($request->get("q"), $request->get("category_id")));
     }
 
     public function get($team)
@@ -42,6 +42,6 @@ class OperationController extends Controller
             return Response::Failed("Invalid input parameters", 400);
         }
 
-        return Response::Success("Team", $this->operation_service->getOne($team));
+        return Response::Success("Operation", $this->operation_service->getOne($team));
     }
 }
