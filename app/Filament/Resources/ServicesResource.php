@@ -55,12 +55,14 @@ class ServicesResource extends Resource
             ->query(function () {
                 return Dynamic::query()
                     ->where('page', Page::HOME)
-                    ->where('section', 'OUR_CULTURE');
+                    ->where('section', 'SERVICES');
             })
             ->columns([
                 Tables\Columns\TextColumn::make("title"),
-                Tables\Columns\TextColumn::make("description"),
+                Tables\Columns\TextColumn::make("link"),
+                Tables\Columns\ColorColumn::make("color"),
                 Tables\Columns\ImageColumn::make("image")->visibility("private")->disk("s3"),
+                Tables\Columns\TextInputColumn::make("priority"),
             ])
             ->filters([
                 //
