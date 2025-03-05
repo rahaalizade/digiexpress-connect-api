@@ -20,7 +20,10 @@ return new class extends Migration
             $table->string("manager_position")->nullable();
             $table->text("manager_image")->nullable();
             $table->text("cover")->nullable();
+            $table->text("description_title")->nullable();
             $table->text("description")->nullable();
+
+            $table->text("chart")->nullable();
             $table->boolean("visible")->default(true);
             $table->timestamps();
         });

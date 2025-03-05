@@ -2,7 +2,6 @@
 
 namespace App\Filament\Resources;
 
-use App\Filament\Resources\JobResource\RelationManagers\TeamsRelationManager;
 use App\Filament\Resources\TeamsResource\Pages;
 use App\Filament\Resources\TeamsResource\RelationManagers;
 use App\Models\Team;
@@ -75,9 +74,7 @@ class TeamsResource extends Resource
 
     public static function getRelations(): array
     {
-        return [
-            TeamsRelationManager::class,
-        ];
+        return [];
     }
 
     public static function getPages(): array

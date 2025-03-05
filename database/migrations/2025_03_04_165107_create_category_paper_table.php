@@ -11,8 +11,11 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::table('job_positions', function (Blueprint $table) {
-            $table->integer('priority')->default(0);
+        Schema::create('category_paper', function (Blueprint $table) {
+            $table->id();
+            $table->foreignIdFor(\App\Models\Category::class);
+            $table->foreignIdFor(\App\Models\Paper::class);
+            $table->timestamps();
         });
     }
 
@@ -21,8 +24,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::table('job_positions', function (Blueprint $table) {
-            $table->dropColumn('priority');
-        });
+        Schema::dropIfExists('category_paper');
     }
 };

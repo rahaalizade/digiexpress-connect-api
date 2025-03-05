@@ -28,6 +28,7 @@ class Section extends Model
             "FOOTER_B_LINKS" => "FOOTER B LINKS",
         ],
         Page::HOME => [
+            "TOP_SLIDER" => "Home Page Top Slider",
             "UNDER_TEAMS_BANNERS" => "Under Teams Banners",
             "UNDER_JOBS_BANNERS" => "Under Jobs Banners",
             "FAQ" => "FAQ",
@@ -48,5 +49,9 @@ class Section extends Model
         ],
         Page::FORM => [],
         Page::GALLERY => [],
+        Page::OPERATIONS => [
+            "OPERATION_COVER" => "Operation Cover",
+            "OPERATION_TEXT" => "Operation Text",
+        ]
     ];
 }

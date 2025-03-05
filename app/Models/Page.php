@@ -18,11 +18,14 @@ class Page extends Model
         self::STORY => "OUR STORY PAGE",
         self::FORM => "FORM PAGE",
         self::GALLERY => "GALLERY PAGE",
+        self::OPERATIONS => "OPERATIONS PAGE",
+        self::OPERATION => "OPERATION PAGE",
+        self::TEAMS => "TEAMS PAGE",
+        self::TEAM => "TEAM PAGE",
     ];
 
     public const TEXT = "TEXT";
     public const GENERAL = "GENERAL";
-
     public const HOME = "HOME";
     public const JOB = "JOB";
     public const BLOG = "BLOG";
@@ -32,4 +35,8 @@ class Page extends Model
     public const STORY = "STORY";
     public const FORM = "FORM";
     public const GALLERY = "GALLERY";
+    public const OPERATIONS = "OPERATIONS";
+    public const OPERATION = "OPERATION";
+    public const TEAMS = "TEAMS";
+    public const TEAM = "TEAM";
 }
