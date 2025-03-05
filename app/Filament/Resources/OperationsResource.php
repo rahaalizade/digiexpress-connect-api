@@ -22,7 +22,7 @@ class OperationsResource extends Resource
     {
         return $form
             ->schema([
-                Forms\Components\Fieldset::make("Title & Description")->schema([
+                Forms\Components\Fieldset::make("Content & operation")->schema([
                     Forms\Components\Split::make([
                         Forms\Components\Grid::make(1)->schema([
                             Forms\Components\Select::make('categories')

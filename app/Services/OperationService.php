@@ -42,7 +42,23 @@ class OperationService extends InternalService
         if (!is_numeric($id)) {
             throw new \InvalidArgumentException('Invalid ID');
         }
+        $operation = Operation::with('categories')->find($id);
 
-        return Operation::with("categories")->find($id);
+        if (!$operation) {
+            return null;
+        }
+        $categoryIds = $operation->categories->pluck('id');
+        $similarOperations = Operation::with('categories')
+            ->whereHas('categories', function ($query) use ($categoryIds) {
+                $query->whereIn('categories.id', $categoryIds);
+            })
+            ->where('id', '!=', $id)
+            ->groupBy('operations.id')
+            ->get();
+
+        return [
+            'operation' => $operation,
+            'similar_operations' => $similarOperations
+        ];
     }
 }
