@@ -17,7 +17,8 @@ return new class extends Migration
             $table->string("file");
             $table->boolean("active")->default(true);
             $table->boolean("visible")->default(true);
-            $table->json("extra");
+            $table->json("extra")->nullable();
+            $table->integer("priority")->default(0);
         });
     }
 
@@ -27,7 +28,13 @@ return new class extends Migration
     public function down(): void
     {
         Schema::table('papers', function (Blueprint $table) {
-            //
+            $table->dropColumn("name");
+            $table->dropColumn("about");
+            $table->dropColumn("file");
+            $table->dropColumn("active");
+            $table->dropColumn("visible");
+            $table->dropColumn("extra");
+            $table->dropColumn("priority");
         });
     }
 };

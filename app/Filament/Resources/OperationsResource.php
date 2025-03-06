@@ -27,6 +27,7 @@ class OperationsResource extends Resource
                         Forms\Components\Grid::make(1)->schema([
                             Forms\Components\Select::make('categories')
                                 ->relationship('categories', 'name')
+                                ->preload()
                                 ->multiple()
                                 ->required(),
                             Forms\Components\TextInput::make("priority")

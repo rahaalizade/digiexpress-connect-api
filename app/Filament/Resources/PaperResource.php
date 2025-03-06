@@ -28,42 +28,21 @@ class PaperResource extends Resource
                         Forms\Components\Grid::make(1)->schema([
                             Forms\Components\Select::make('categories')
                                 ->relationship('categories', 'name')
+                                ->preload()
                                 ->multiple()
                                 ->required(),
                             Forms\Components\TextInput::make("priority")
                                 ->prefixIcon("heroicon-o-bars-arrow-down")
+                                ->default(0)
                                 ->hint("Lower priority will be shown first")
                                 ->numeric(),
-                            Forms\Components\TextInput::make("title")->required(),
-                            Forms\Components\RichEditor::make("description")->required(),
-                            Forms\Components\TextInput::make('slug')
-                                ->default(Str::random(10))
-                                ->hint("This will be used in the URL to access the form")
-                                ->required(),
-                            Forms\Components\FileUpload::make("video"),
+                            Forms\Components\TextInput::make("name")->required(),
+                            Forms\Components\TextInput::make("about"),
                         ]),
                         Forms\Components\Grid::make(1)->schema([
-                            Forms\Components\Repeater::make('buttons')
-                                ->schema([
-                                    Forms\Components\TextInput::make('name')->required(),
-                                    Forms\Components\TextInput::make('link')->required()->default("#"),
-                                    Forms\Components\Select::make('type')
-                                        ->options([
-                                            'filled' => 'Filled (Primary)',
-                                            'outline' => 'Outline (Bordered)',
-                                        ])
-                                        ->default('filled')
-                                        ->searchable()
-                                        ->required(),
-                                ])
-                                ->columns(2),
-                            Forms\Components\Repeater::make('extra')
-                                ->label("FAQ")
-                                ->schema([
-                                    Forms\Components\TextInput::make('title')->required(),
-                                    Forms\Components\Textarea::make('description')->required(),
-                                ])
-                                ->columns(1)
+                            Forms\Components\FileUpload::make("file")->required(),
+                            Forms\Components\Toggle::make("active")->default(true),
+                            Forms\Components\Toggle::make("visible")->default(true),
                         ]),
                     ]),
                 ])->columns(1),
@@ -74,9 +53,10 @@ class PaperResource extends Resource
     {
         return $table
             ->columns([
-                Tables\Columns\TextColumn::make("title")->searchable(),
-                Tables\Columns\TextColumn::make("description")->html()->limit(20)->searchable(),
-                Tables\Columns\TextColumn::make("slug")->badge(),
+                Tables\Columns\TextColumn::make("name"),
+                Tables\Columns\TextColumn::make("about"),
+                Tables\Columns\BooleanColumn::make("active"),
+                Tables\Columns\BooleanColumn::make("visible"),
                 Tables\Columns\TextInputColumn::make("priority"),
             ])
             ->filters([
