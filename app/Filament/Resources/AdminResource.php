@@ -18,7 +18,7 @@ use Illuminate\Database\Eloquent\SoftDeletingScope;
 class AdminResource extends Resource
 {
     protected static ?string $model = User::class;
-
+    protected static ?string $navigationGroup = 'Auth';
     protected static ?string $navigationIcon = 'heroicon-o-user';
     protected static ?string $label = 'Admins';
 

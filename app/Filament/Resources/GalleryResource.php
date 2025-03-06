@@ -17,8 +17,9 @@ use Illuminate\Database\Eloquent\SoftDeletingScope;
 class GalleryResource extends Resource
 {
     protected static ?string $model = Gallery::class;
-
+    protected static ?string $navigationGroup = 'Media';
     protected static ?string $navigationIcon = 'heroicon-o-photo';
+    protected static bool $shouldRegisterNavigation = false;
 
     public static function form(Form $form): Form
     {

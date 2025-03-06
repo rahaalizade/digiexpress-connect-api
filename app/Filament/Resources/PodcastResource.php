@@ -20,6 +20,8 @@ class PodcastResource extends Resource
     protected static ?string $model = Podcast::class;
 
     protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
+    protected static ?string $navigationGroup = 'Media';
+    protected static bool $shouldRegisterNavigation = false;
 
     public static function form(Form $form): Form
     {

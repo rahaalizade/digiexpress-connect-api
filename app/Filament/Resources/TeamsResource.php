@@ -14,6 +14,7 @@ use Filament\Tables\Table;
 class TeamsResource extends Resource
 {
     protected static ?string $model = Team::class;
+    protected static ?string $navigationGroup = 'Homepage & General';
 
     protected static ?string $navigationIcon = 'heroicon-o-user-group';
 

@@ -24,6 +24,7 @@ class StoryItemResource extends Resource
     protected static ?string $modelLabel = 'Story';
 
     protected static ?string $navigationGroup = 'Story';
+    protected static bool $shouldRegisterNavigation = false;
 
     public static function form(Form $form): Form
     {

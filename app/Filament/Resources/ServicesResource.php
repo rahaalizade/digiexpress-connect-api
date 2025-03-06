@@ -18,7 +18,7 @@ use Illuminate\Database\Eloquent\SoftDeletingScope;
 class ServicesResource extends Resource
 {
     protected static ?string $model = Dynamic::class;
-    protected static ?string $navigationIcon = 'heroicon-o-paper-airplane';
+    protected static ?string $navigationIcon = 'heroicon-o-arrow-top-right-on-square';
     protected static ?string $modelLabel = 'Services';
     protected static ?string $navigationGroup = 'Homepage & General';
 

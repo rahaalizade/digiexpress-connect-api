@@ -21,7 +21,7 @@ use Livewire\WithFileUploads;
 class SliderResource extends Resource
 {
     protected static ?string $model = Slider::class;
-
+    protected static ?string $navigationGroup = 'Media';
     protected static ?string $navigationIcon = 'heroicon-o-code-bracket-square';
 
     use WithFileUploads;

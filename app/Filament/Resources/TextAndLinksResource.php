@@ -17,9 +17,8 @@ use Filament\Tables\Table;
 class TextAndLinksResource extends Resource
 {
     protected static ?string $model = Dynamic::class;
-
     protected static ?string $navigationIcon = 'heroicon-o-link';
-
+    protected static ?string $navigationGroup = 'Homepage & General';
     protected static ?string $modelLabel = 'Text & Links';
 
     public static function form(Form $form): Form

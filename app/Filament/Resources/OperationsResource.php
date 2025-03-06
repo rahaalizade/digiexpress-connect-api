@@ -17,7 +17,7 @@ class OperationsResource extends Resource
     protected static ?string $model = Operation::class;
 
     protected static ?string $navigationIcon = 'heroicon-o-arrow-path-rounded-square';
-    protected static ?string $navigationGroup = 'Operations';
+    protected static ?string $navigationGroup = 'Information';
     public static function form(Form $form): Form
     {
         return $form
