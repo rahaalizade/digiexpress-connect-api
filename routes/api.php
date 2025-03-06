@@ -9,6 +9,7 @@ use App\Http\Controllers\PostController;
 use App\Http\Controllers\SliderController;
 use App\Http\Controllers\TeamController;
 use App\Http\Controllers\OperationController;
+use App\Http\Controllers\PapersController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -44,9 +45,13 @@ Route::group(['prefix' => 'v1'], function () {
     });
 
     Route::group(['prefix' => 'operations'], function () {
-        // Searchable and team
         Route::get("list", [OperationController::class, "list"]);
         Route::get("{team}", [OperationController::class, "get"]);
+    });
+
+    Route::group(['prefix' => 'papers'], function () {
+        Route::get("list", [PapersController::class, "list"]);
+        Route::get("{team}", [PapersController::class, "get"]);
     });
 
     Route::group(['prefix' => 'jobs'], function () {

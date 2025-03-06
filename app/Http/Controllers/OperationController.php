@@ -31,17 +31,17 @@ class OperationController extends Controller
         return Response::Success("Operations list", $this->operation_service->getOperationsWithQuery($request->get("q"), $request->get("category_id")));
     }
 
-    public function get($team)
+    public function get($operation)
     {
         $validator = Validator::make(
-            ['team' => $team],
-            ['team' => 'required|integer']
+            ['operation' => $operation],
+            ['operation' => 'required|integer']
         );
 
         if ($validator->fails()) {
             return Response::Failed("Invalid input parameters", 400);
         }
 
-        return Response::Success("Operation", $this->operation_service->getOne($team));
+        return Response::Success("Operation", $this->operation_service->getOne($operation));
     }
 }
