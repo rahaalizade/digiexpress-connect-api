@@ -49,6 +49,10 @@ Route::group(['prefix' => 'v1'], function () {
         Route::get("{team}", [OperationController::class, "get"]);
     });
 
+    Route::group(['prefix' => 'categories'], function () {
+        Route::get("list", [OperationController::class, "categoryList"]);
+    });
+
     Route::group(['prefix' => 'papers'], function () {
         Route::get("list", [PapersController::class, "list"]);
         Route::get("{team}", [PapersController::class, "get"]);

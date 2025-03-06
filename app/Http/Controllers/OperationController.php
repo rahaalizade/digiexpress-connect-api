@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Category;
 use App\Services\OperationService;
 use App\Services\TeamService;
 use Illuminate\Http\Request;
@@ -43,5 +44,10 @@ class OperationController extends Controller
         }
 
         return Response::Success("Operation", $this->operation_service->getOne($operation));
+    }
+
+    public function categoryList()
+    {
+        return Response::Success("Categories list", Category::where("visible", true)->get());
     }
 }
