@@ -50,9 +50,11 @@ class Section extends Model
         ],
         Page::FORM => [],
         Page::GALLERY => [],
+        Page::TEAMS => [
+            "TEAMS_INFORMATION" => "Teams Information",
+        ],
         Page::OPERATIONS => [
-            "OPERATION_COVER" => "Operation Cover",
-            "OPERATION_TEXT" => "Operation Text",
+            "OPERATION_INFORMATION" => "Operation Information",
         ]
     ];
 }
