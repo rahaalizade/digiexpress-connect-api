@@ -46,7 +46,7 @@ class Operation extends Model
                 'icon_url' => @$button['icon'] ? Storage::disk('s3')->url($button['icon']) : null,
             ];
         }
-        return  $buttons;
+        return $buttons;
     }
 
     public function buttons(): Attribute
