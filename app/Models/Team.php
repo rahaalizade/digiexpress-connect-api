@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\Storage;
 
 class Team extends Model
 {
-    protected $appends = ['cover_url', 'manager_image_url'];
+    protected $appends = ['cover_url', 'manager_image_url', 'chart_url'];
 
     public function jobs()
     {
@@ -37,6 +37,11 @@ class Team extends Model
     public function getManagerImageUrlAttribute()
     {
         return $this->manager_image ? Storage::disk('s3')->url($this->manager_image) : null;
+    }
+
+    public function getChartUrlAttribute()
+    {
+        return $this->chart ? Storage::disk('s3')->url($this->chart) : null;
     }
 
     public function sub_teams()
