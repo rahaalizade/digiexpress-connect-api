@@ -4,6 +4,7 @@ namespace App\Filament\Resources;
 
 use App\Filament\Resources\TeamsResource\Pages;
 use App\Filament\Resources\TeamsResource\RelationManagers;
+use App\Filament\Resources\TeamsResource\RelationManagers\SubTeamsRelationManager;
 use App\Models\Team;
 use Filament\Forms;
 use Filament\Forms\Form;
@@ -28,16 +29,23 @@ class TeamsResource extends Resource
                             Forms\Components\TextInput::make("name")->required(),
                             Forms\Components\RichEditor::make("description")->required(),
                         ]),
-                        Forms\Components\FileUpload::make("cover")
-                            ->visibility("private")
-                            ->disk("s3")
-                            ->required(),
+                        Forms\Components\Grid::make(1)->schema([
+                            Forms\Components\FileUpload::make("cover")
+                                ->visibility("private")
+                                ->disk("s3")
+                                ->required(),
+                            Forms\Components\FileUpload::make("chart")
+                                ->visibility("private")
+                                ->disk("s3"),
+                        ])
                     ]),
                 ])->columns(1),
                 Forms\Components\Fieldset::make("Team Information")->schema([
                     Forms\Components\TextInput::make("manager_name"),
                     Forms\Components\TextInput::make("manager_position"),
                     Forms\Components\TextInput::make("priority")
+                        ->default(0)
+                        ->required()
                         ->prefixIcon("heroicon-o-bars-arrow-down")
                         ->hint("Lower priority will be shown first")
                         ->numeric(),
@@ -75,7 +83,9 @@ class TeamsResource extends Resource
 
     public static function getRelations(): array
     {
-        return [];
+        return [
+            SubTeamsRelationManager::class
+        ];
     }
 
     public static function getPages(): array

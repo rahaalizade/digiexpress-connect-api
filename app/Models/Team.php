@@ -38,4 +38,9 @@ class Team extends Model
     {
         return $this->manager_image ? Storage::disk('s3')->url($this->manager_image) : null;
     }
+
+    public function sub_teams()
+    {
+        return $this->hasMany(SubTeam::class);
+    }
 }

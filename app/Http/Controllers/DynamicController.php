@@ -4,7 +4,9 @@ namespace App\Http\Controllers;
 
 use App\Models\Banner;
 use App\Models\Dynamic;
+use App\Models\Operation;
 use App\Models\Page;
+use App\Models\Paper;
 use App\Models\Slider;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
