@@ -55,6 +55,7 @@ class OperationsResource extends Resource
                                         ->default('filled')
                                         ->searchable()
                                         ->required(),
+                                    Forms\Components\FileUpload::make('icon'),
                                 ])
                                 ->columns(2),
                             Forms\Components\Repeater::make('extra')
