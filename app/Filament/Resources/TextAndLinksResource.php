@@ -46,6 +46,7 @@ class TextAndLinksResource extends Resource
                     ]),
                     Forms\Components\Split::make([
                         Forms\Components\TextInput::make("priority")
+                            ->default(0)
                             ->prefixIcon("heroicon-o-bars-arrow-down")
                             ->hint("Lower priority will be shown first")
                             ->numeric(),
