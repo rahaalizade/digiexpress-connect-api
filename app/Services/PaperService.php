@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\Validator;
 
 class PaperService extends InternalService
 {
-    public function getPapersWithQuery($q = null, $category_id = null)
+    public function getPapersWithQuery($q = null, $category_id = null, $grouped = true)
     {
         $validator = Validator::make(
             ['q' => $q, 'category_id' => $category_id],
@@ -37,9 +37,9 @@ class PaperService extends InternalService
         }
         $papers = $list->orderBy("priority", "ASC")->get();
 
-        return $papers->groupBy(function ($paper) {
+        return $grouped ? $papers->groupBy(function ($paper) {
             return $paper->categories->pluck('name')->toArray();
-        });
+        }) : $papers->toArray();
     }
     public function getOne($id)
     {
