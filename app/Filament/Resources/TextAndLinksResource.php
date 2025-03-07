@@ -19,7 +19,7 @@ class TextAndLinksResource extends Resource
     protected static ?string $model = Dynamic::class;
     protected static ?string $navigationIcon = 'heroicon-o-link';
     protected static ?string $navigationGroup = 'Homepage & General';
-    protected static ?string $modelLabel = 'Text & Links';
+    protected static ?string $modelLabel = 'Dynamic Information';
 
     public static function form(Form $form): Form
     {
@@ -37,10 +37,11 @@ class TextAndLinksResource extends Resource
                     Forms\Components\Split::make([
                         Forms\Components\Grid::make(1)->schema([
                             Forms\Components\TextInput::make("title")->required(),
-                            Forms\Components\Textarea::make("description")->required(),
+                            Forms\Components\Textarea::make("description"),
                         ]),
                         Forms\Components\Grid::make(1)->schema([
                             Forms\Components\TextInput::make("link")->default("#"),
+                            Forms\Components\FileUpload::make("image"),
                         ]),
                     ]),
                     Forms\Components\Split::make([

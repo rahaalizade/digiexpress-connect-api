@@ -26,6 +26,8 @@ class Section extends Model
             "FOOTER_TEXT" => "FOOTER TEXT",
             "FOOTER_A_LINKS" => "FOOTER A LINKS",
             "FOOTER_B_LINKS" => "FOOTER B LINKS",
+            "TEAMS_INFORMATION" => "Teams Information",
+            "OPERATION_INFORMATION" => "Operation Information",
         ],
         Page::HOME => [
             "TOP_SLIDER" => "Home Page Top Slider",
@@ -50,11 +52,7 @@ class Section extends Model
         ],
         Page::FORM => [],
         Page::GALLERY => [],
-        Page::TEAMS => [
-            "TEAMS_INFORMATION" => "Teams Information",
-        ],
-        Page::OPERATIONS => [
-            "OPERATION_INFORMATION" => "Operation Information",
-        ]
+        Page::TEAMS => [],
+        Page::OPERATIONS => []
     ];
 }
