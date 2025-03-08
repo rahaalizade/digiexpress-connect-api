@@ -28,6 +28,8 @@ class Section extends Model
             "FOOTER_B_LINKS" => "FOOTER B LINKS",
             "TEAMS_INFORMATION" => "Teams Information",
             "OPERATION_INFORMATION" => "Operation Information",
+            "PAPER_INFORMATION" => "Paper Information",
+            "DIGIEXPRESS_GENERAL_CHART" => "Digiexpress General Chart",
         ],
         Page::HOME => [
             "TOP_SLIDER" => "Home Page Top Slider",
