@@ -56,6 +56,10 @@ class Section extends Model
         Page::FORM => [],
         Page::GALLERY => [],
         Page::TEAMS => [],
-        Page::OPERATIONS => []
+        Page::OPERATIONS => [],
+        Page::ON_BOARDING => [
+            "ON_BOARDING_TOP_BANNER" => "On-Boarding Top Banner",
+        ],
+        Page::LADDER => []
     ];
 }

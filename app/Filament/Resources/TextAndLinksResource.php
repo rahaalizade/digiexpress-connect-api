@@ -41,7 +41,7 @@ class TextAndLinksResource extends Resource
                         ]),
                         Forms\Components\Grid::make(1)->schema([
                             Forms\Components\TextInput::make("link")->default("#"),
-                            Forms\Components\FileUpload::make("image"),
+                            Forms\Components\FileUpload::make("image")->visibility("private")->disk("s3"),
                         ]),
                     ]),
                     Forms\Components\Split::make([

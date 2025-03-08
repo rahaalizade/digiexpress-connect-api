@@ -35,12 +35,15 @@ class OperationsResource extends Resource
                                 ->hint("Lower priority will be shown first")
                                 ->numeric(),
                             Forms\Components\TextInput::make("title")->required(),
-                            Forms\Components\RichEditor::make("description")->required(),
+                            Forms\Components\RichEditor::make("description")
+                                ->fileAttachmentsDisk('s3')
+                                ->fileAttachmentsVisibility('private')
+                                ->required(),
                             Forms\Components\TextInput::make('slug')
                                 ->default(Str::random(10))
                                 ->hint("This will be used in the URL to access the form")
                                 ->required(),
-                            Forms\Components\FileUpload::make("video"),
+                            Forms\Components\FileUpload::make("video")->visibility("private")->disk("s3"),
                         ]),
                         Forms\Components\Grid::make(1)->schema([
                             Forms\Components\Repeater::make('buttons')
@@ -55,7 +58,7 @@ class OperationsResource extends Resource
                                         ->default('filled')
                                         ->searchable()
                                         ->required(),
-                                    Forms\Components\FileUpload::make('icon'),
+                                    Forms\Components\FileUpload::make('icon')->visibility("private")->disk("s3"),
                                 ])
                                 ->columns(2),
                             Forms\Components\Repeater::make('extra')

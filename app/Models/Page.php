@@ -22,6 +22,8 @@ class Page extends Model
         self::OPERATION => "OPERATION PAGE",
         self::TEAMS => "TEAMS PAGE",
         self::TEAM => "TEAM PAGE",
+        self::ON_BOARDING => "ONLINE ON-BOARDING",
+        self::LADDER => "LADDER",
     ];
 
     public const TEXT = "TEXT";
@@ -39,4 +41,6 @@ class Page extends Model
     public const OPERATION = "OPERATION";
     public const TEAMS = "TEAMS";
     public const TEAM = "TEAM";
+    public const ON_BOARDING = "ON_BOARDING";
+    public const LADDER = "LADDER";
 }
