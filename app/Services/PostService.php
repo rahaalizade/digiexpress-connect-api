@@ -7,19 +7,19 @@ use Illuminate\Support\Facades\Validator;
 
 class PostService extends InternalService
 {
-    public function getPostsWithQuery($q = null, $team_id = null, $sort = null)
+    public function getPostsWithQuery($q = null, $category_id = null, $sort = null)
     {
         $validator = Validator::make(
-            ['q' => $q, 'team_id' => $team_id, 'sort' => $sort],
-            ['q' => 'nullable|string|max:255', 'team_id' => 'nullable|integer', 'sort' => 'nullable|string|in:11,33,44,55']
+            ['q' => $q, 'category_id' => $category_id, 'sort' => $sort],
+            ['q' => 'nullable|string|max:255', 'category_id' => 'nullable|integer', 'sort' => 'nullable|string|in:11,33,44,55']
         );
 
         if ($validator->fails()) {
             throw new \InvalidArgumentException('Invalid input parameters');
         }
 
-        $list = Post::where("published", true)->with(["team" => function ($query) {
-            $query->select("id", "name", "cover");
+        $list = Post::where("published", true)->with(["category" => function ($query) {
+            $query->select("id", "name", "slug");
         }, "author" => function ($query) {
             $query->select("id", "name");
         }]);
@@ -30,8 +30,10 @@ class PostService extends InternalService
             });
         }
 
-        if ($team_id) {
-            $list->where("team_id", $team_id);
+        if ($category_id) {
+            $list->whereHas("category", function ($query) use ($category_id) {
+                $query->where("id", $category_id);
+            });
         }
 
         if ($sort) {
@@ -58,19 +60,27 @@ class PostService extends InternalService
         if (!is_numeric($id)) {
             throw new \InvalidArgumentException('Invalid ID');
         }
-        $post = Post::where("published", true)->with(["team" => function ($query) {
-            $query->select("id", "name", "cover");
-        }, "author" => function ($query) {
-            $query->select("id", "name");
-        }])->find($id);
 
-        $post->related = $post->team->posts()->where("id", "!=", $id)->where("published", true)
-            ->orderBy("id", "DESC")->with(["team" => function ($query) {
-                $query->select("id", "name", "cover");
-            }, "author" => function ($query) {
-                $query->select("id", "name");
-            }])->get()->take(4);
+        $post = Post::where("published", true)
+            ->with(["categories:id,name,slug", "author:id,name"])
+            ->find($id);
 
+        if (!$post) {
+            return null;
+        }
+
+        $categoryIds = $post->categories->pluck('id')->toArray();
+
+        $relatedPosts = Post::where("published", true)
+            ->where("id", "!=", $id)
+            ->whereHas("categories", function ($query) use ($categoryIds) {
+                $query->whereIn("categories.id", $categoryIds);
+            })
+            ->with(["categories:id,name,slug", "author:id,name"])
+            ->limit(5)
+            ->get();
+
+        $post->related = $relatedPosts;
         return $post;
     }
 

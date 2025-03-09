@@ -55,8 +55,11 @@ class PostResource extends Resource
                     Forms\Components\Grid::make()->schema([
                         Forms\Components\Section::make("Publish Information")->schema([
                             Forms\Components\Toggle::make("published")->label("Published"),
-                            Forms\Components\Select::make("team_id")->label("Team")
-                                ->options(Team::all()->pluck('name', 'id'))->required()->searchable(),
+                            Forms\Components\Select::make('categories')
+                                ->relationship('categories', 'name')
+                                ->preload()
+                                ->multiple()
+                                ->required(),
                             Forms\Components\TextInput::make("likes")->default(0)->numeric(),
                             Forms\Components\TextInput::make("views")->default(0)->numeric()
                         ]),
