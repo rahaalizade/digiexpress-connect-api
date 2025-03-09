@@ -43,6 +43,10 @@ class TextAndLinksResource extends Resource
                             Forms\Components\TextInput::make("link")->default("#"),
                             Forms\Components\FileUpload::make("image")->visibility("private")->disk("s3"),
                         ]),
+                        Forms\Components\Grid::make(1)->schema([
+                            Forms\Components\FileUpload::make("video")->visibility("private")->disk("s3"),
+                            Forms\Components\FileUpload::make("video_thumbnail")->visibility("private")->disk("s3"),
+                        ]),
                     ]),
                     Forms\Components\Split::make([
                         Forms\Components\TextInput::make("priority")
