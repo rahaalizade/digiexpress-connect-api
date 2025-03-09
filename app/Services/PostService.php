@@ -18,7 +18,7 @@ class PostService extends InternalService
             throw new \InvalidArgumentException('Invalid input parameters');
         }
 
-        $list = Post::where("published", true)->with(["category" => function ($query) {
+        $list = Post::where("published", true)->with(["categories" => function ($query) {
             $query->select("id", "name", "slug");
         }, "author" => function ($query) {
             $query->select("id", "name");
@@ -31,7 +31,7 @@ class PostService extends InternalService
         }
 
         if ($category_id) {
-            $list->whereHas("category", function ($query) use ($category_id) {
+            $list->whereHas("categories", function ($query) use ($category_id) {
                 $query->where("id", $category_id);
             });
         }
