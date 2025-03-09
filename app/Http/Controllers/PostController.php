@@ -26,7 +26,7 @@ class PostController extends Controller
          */
         $validator = Validator::make(
             $request->all(),
-            ['q' => 'nullable|string|max:255', 'team_id' => 'nullable|integer', 'sort' => 'nullable|string|in:11,33,44,55']
+            ['q' => 'nullable|string|max:255', 'category_id' => 'nullable|integer', 'sort' => 'nullable|string|in:11,33,44,55']
         );
 
         if ($validator->fails()) {
@@ -35,7 +35,7 @@ class PostController extends Controller
 
         return Response::Success("Post list",
             $this->post_service->getPostsWithQuery(
-                $request->get("q"), $request->get("team_id"), $request->get("sort")
+                $request->get("q"), $request->get("category_id"), $request->get("sort")
             ));
     }
 
