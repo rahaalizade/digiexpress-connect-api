@@ -18,11 +18,16 @@ class PostService extends InternalService
             throw new \InvalidArgumentException('Invalid input parameters');
         }
 
-        $list = Post::where("published", true)->with(["categories" => function ($query) {
-            $query->select("id", "name", "slug");
-        }, "author" => function ($query) {
-            $query->select("id", "name");
-        }]);
+        $list = Post::where("published", true)
+            ->with([
+                "categories" => function ($query) {
+                    $query->select("categories.id", "categories.name", "categories.slug");
+                },
+                "author" => function ($query) {
+                    $query->select("users.id", "users.name");
+                }
+            ]);
+
         if ($q) {
             $list->where(function ($query) use ($q) {
                 $query->where("title", "ilike", "%" . $q . "%")
@@ -32,20 +37,20 @@ class PostService extends InternalService
 
         if ($category_id) {
             $list->whereHas("categories", function ($query) use ($category_id) {
-                $query->where("id", $category_id);
+                $query->where("categories.id", $category_id);
             });
         }
 
         if ($sort) {
             switch ($sort) {
                 case 33:
-                    $list->orderBy("created_at", "desc");
+                    $list->orderBy("posts.created_at", "desc");
                     break;
                 case 44:
-                    $list->orderBy("views", "desc");
+                    $list->orderBy("posts.views", "desc");
                     break;
                 case 55:
-                    $list->orderBy("likes", "desc");
+                    $list->orderBy("posts.likes", "desc");
                     break;
                 default:
                     break;
