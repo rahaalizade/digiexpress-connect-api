@@ -3,6 +3,7 @@
 use App\Http\Controllers\DynamicController;
 use App\Http\Controllers\FormController;
 use App\Http\Controllers\GalleryController;
+use App\Http\Controllers\GuidelineController;
 use App\Http\Controllers\JobsController;
 use App\Http\Controllers\PodcastController;
 use App\Http\Controllers\PostController;
@@ -56,6 +57,11 @@ Route::group(['prefix' => 'v1'], function () {
     Route::group(['prefix' => 'papers'], function () {
         Route::get("list", [PapersController::class, "list"]);
         Route::get("{team}", [PapersController::class, "get"]);
+    });
+
+    Route::group(['prefix' => 'guideline'], function () {
+        Route::get("list", [GuidelineController::class, "list"]);
+        Route::get("{guideline}", [GuidelineController::class, "get"]);
     });
 
     Route::group(['prefix' => 'jobs'], function () {

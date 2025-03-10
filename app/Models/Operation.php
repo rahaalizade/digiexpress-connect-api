@@ -34,7 +34,7 @@ class Operation extends Model
         return $this->video ? Storage::disk('s3')->url($this->video) : null;
     }
 
-    public function pupolate($val): array
+    public function populate($val): array
     {
         $buttons = [];
         foreach (@$val ?? [] as $button) {
@@ -52,7 +52,7 @@ class Operation extends Model
     public function buttons(): Attribute
     {
         return Attribute::make(
-            get: fn($value) => $this->pupolate(json_decode($value, true) ?? []),
+            get: fn($value) => $this->populate(json_decode($value, true) ?? []),
             set: fn($value) => json_encode($value, JSON_UNESCAPED_UNICODE)
         );
     }
