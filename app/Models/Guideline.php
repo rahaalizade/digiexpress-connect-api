@@ -23,6 +23,7 @@ class Guideline extends Model
                 $subSections = [];
                 foreach (@$section["sub_sections"] as $subSection) {
                     $subSection["video_url"] = @$subSection["video"] ? Storage::disk("s3")->url($subSection["video"]) : null;
+                    $subSection["video_cover_url"] = @$subSection["video_cover"] ? Storage::disk("s3")->url($subSection["video_cover"]) : null;
                     $subSections[] = $subSection;
                 }
                 $section["sub_sections"] = $subSections;

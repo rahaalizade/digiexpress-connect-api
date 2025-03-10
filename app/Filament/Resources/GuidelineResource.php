@@ -56,6 +56,9 @@ class GuidelineResource extends Resource
                                     Forms\Components\FileUpload::make('video')
                                         ->disk("s3")
                                         ->visibility("private"),
+                                    Forms\Components\FileUpload::make('video_cover')
+                                        ->disk("s3")
+                                        ->visibility("private"),
                                     Forms\Components\Repeater::make('buttons')
                                         ->schema([
                                             Forms\Components\TextInput::make('name')->required(),
