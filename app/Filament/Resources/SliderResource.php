@@ -46,6 +46,12 @@ class SliderResource extends Resource
                         ->disk("s3")
                         ->visibility("private")
                         ->directory('photos'),
+                    Forms\Components\FileUpload::make("image_mobile")
+                        ->preserveFilenames()
+                        ->placeholder('Image')
+                        ->disk("s3")
+                        ->visibility("private")
+                        ->directory('photos'),
                     Forms\Components\TextInput::make("alt"),
                     Forms\Components\TextInput::make("link")->default("#"),
                 ])->columns(1),
