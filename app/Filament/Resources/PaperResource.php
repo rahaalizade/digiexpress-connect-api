@@ -40,7 +40,10 @@ class PaperResource extends Resource
                             Forms\Components\TextInput::make("about"),
                         ]),
                         Forms\Components\Grid::make(1)->schema([
-                            Forms\Components\FileUpload::make("file")->required(),
+                            Forms\Components\FileUpload::make("file")
+                                ->disk("s3")
+                                ->visibility("private")
+                                ->required(),
                             Forms\Components\Toggle::make("active")->default(true),
                             Forms\Components\Toggle::make("visible")->default(true),
                         ]),
