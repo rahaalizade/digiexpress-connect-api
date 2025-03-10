@@ -82,7 +82,9 @@ class GuidelineResource extends Resource
     {
         return $table
             ->columns([
-                //
+                Tables\Columns\TextColumn::make("title")->searchable(),
+                Tables\Columns\TextColumn::make("description")->searchable(),
+                Tables\Columns\TextColumn::make("slug")->badge()->searchable(),
             ])
             ->filters([
                 //
