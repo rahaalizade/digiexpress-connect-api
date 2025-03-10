@@ -37,7 +37,6 @@ class GuidelineResource extends Resource
                         ->schema([
                             Forms\Components\TextInput::make('id')
                                 ->default(Str::random(20))
-                                ->disabled()
                                 ->required(),
                             Forms\Components\TextInput::make('title')->required(),
                             Forms\Components\FileUpload::make('icon')
@@ -51,7 +50,6 @@ class GuidelineResource extends Resource
                                 ->schema([
                                     Forms\Components\TextInput::make('id')
                                         ->default(Str::random(20))
-                                        ->disabled()
                                         ->required(),
                                     Forms\Components\TextInput::make('title')->required(),
                                     Forms\Components\RichEditor::make('content')->required(),

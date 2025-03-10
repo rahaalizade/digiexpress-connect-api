@@ -22,7 +22,7 @@ class Guideline extends Model
             if (@$section["sub_sections"] && count(@$section["sub_sections"])) {
                 $subSections = [];
                 foreach (@$section["sub_sections"] as $subSection) {
-                    $subSection["video_url"] = $subSection["video"] ? Storage::disk("s3")->url($subSection["video"]) : null;
+                    $subSection["video_url"] = @$subSection["video"] ? Storage::disk("s3")->url($subSection["video"]) : null;
                     $subSections[] = $subSection;
                 }
                 $section["sub_sections"] = $subSections;
