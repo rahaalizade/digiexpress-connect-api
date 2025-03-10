@@ -33,7 +33,12 @@ class GuidelineResource extends Resource
                 Forms\Components\Fieldset::make("Content & operation")->schema([
                     Forms\Components\Repeater::make('content')
                         ->label("Sections")
+                        ->columns(2)
                         ->schema([
+                            Forms\Components\TextInput::make('id')
+                                ->default(Str::random(20))
+                                ->disabled()
+                                ->required(),
                             Forms\Components\TextInput::make('title')->required(),
                             Forms\Components\FileUpload::make('icon')
                                 ->disk("s3")
@@ -41,10 +46,18 @@ class GuidelineResource extends Resource
                             Forms\Components\Repeater::make('sub_sections')
                                 ->inlineLabel()
                                 ->collapsible()
+                                ->columnSpan(2)
                                 ->itemLabel(fn(array $state): ?string => $state['title'] ?? null)                                ->hint('Add sub sections to this section')
                                 ->schema([
+                                    Forms\Components\TextInput::make('id')
+                                        ->default(Str::random(20))
+                                        ->disabled()
+                                        ->required(),
                                     Forms\Components\TextInput::make('title')->required(),
                                     Forms\Components\RichEditor::make('content')->required(),
+                                    Forms\Components\FileUpload::make('video')
+                                        ->disk("s3")
+                                        ->visibility("private"),
                                     Forms\Components\Repeater::make('buttons')
                                         ->schema([
                                             Forms\Components\TextInput::make('name')->required(),

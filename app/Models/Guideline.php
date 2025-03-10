@@ -19,6 +19,14 @@ class Guideline extends Model
         $sections = [];
         foreach (@$val ?? [] as $section) {
             $section["icon_url"] = $section["icon"] ? Storage::disk("s3")->url($section["icon"]) : null;
+            if (@$section["sub_sections"] && count(@$section["sub_sections"])) {
+                $subSections = [];
+                foreach (@$section["sub_sections"] as $subSection) {
+                    $subSection["video_url"] = $subSection["video"] ? Storage::disk("s3")->url($subSection["video"]) : null;
+                    $subSections[] = $subSection;
+                }
+                $section["sub_sections"] = $subSections;
+            }
             $sections[] = $section;
         }
         return $sections;
