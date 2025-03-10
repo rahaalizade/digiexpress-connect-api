@@ -37,13 +37,13 @@ class Operation extends Model
     public function pupolate($val): array
     {
         $buttons = [];
-        foreach ($val as $button) {
+        foreach (@$val ?? [] as $button) {
             $buttons[] = [
-                'name' => $button['name'],
-                'link' => $button['link'],
-                'type' => $button['type'],
+                'name' => @$button['name'],
+                'link' => @$button['link'],
+                'type' => @$button['type'],
                 'icon' => @$button['icon'],
-                'icon_url' => @$button['icon'] ? Storage::disk('s3')->url($button['icon']) : null,
+                'icon_url' => @$button['icon'] ? Storage::disk('s3')->url(@$button['icon']) : null,
             ];
         }
         return $buttons;
@@ -52,8 +52,8 @@ class Operation extends Model
     public function buttons(): Attribute
     {
         return Attribute::make(
-            get: fn($value) => $this->pupolate(json_decode($value, true)),
-            set: fn($value) => $value
+            get: fn($value) => $this->pupolate(json_decode($value, true) ?? []),
+            set: fn($value) => json_encode($value, JSON_UNESCAPED_UNICODE)
         );
     }
 }
