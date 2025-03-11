@@ -5,6 +5,7 @@ use App\Http\Controllers\FormController;
 use App\Http\Controllers\GalleryController;
 use App\Http\Controllers\GuidelineController;
 use App\Http\Controllers\JobsController;
+use App\Http\Controllers\LotteryController;
 use App\Http\Controllers\PodcastController;
 use App\Http\Controllers\PostController;
 use App\Http\Controllers\SliderController;
@@ -100,5 +101,10 @@ Route::group(['prefix' => 'v1'], function () {
             [FormController::class, 'getBySlug']);
         Route::post('{slug}/submit',
             [FormController::class, 'submit']);
+    });
+
+    Route::group(['prefix' => 'lottery'], function () {
+        Route::get('q', [LotteryController::class, 'q']);
+        Route::get('chance', [LotteryController::class, 'chance']);
     });
 });
