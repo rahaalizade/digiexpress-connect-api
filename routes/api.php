@@ -11,6 +11,7 @@ use App\Http\Controllers\SliderController;
 use App\Http\Controllers\TeamController;
 use App\Http\Controllers\OperationController;
 use App\Http\Controllers\PapersController;
+use App\Http\Controllers\TechnicalDocController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -62,6 +63,11 @@ Route::group(['prefix' => 'v1'], function () {
     Route::group(['prefix' => 'guideline'], function () {
         Route::get("list", [GuidelineController::class, "list"]);
         Route::get("{guideline}", [GuidelineController::class, "get"]);
+    });
+
+    Route::group(['prefix' => 'technical_docs'], function () {
+        Route::get("list", [TechnicalDocController::class, "list"]);
+        Route::get("{technical_doc}", [TechnicalDocController::class, "get"]);
     });
 
     Route::group(['prefix' => 'jobs'], function () {
