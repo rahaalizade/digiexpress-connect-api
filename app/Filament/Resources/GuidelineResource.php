@@ -16,7 +16,8 @@ class GuidelineResource extends Resource
 {
     protected static ?string $model = Guideline::class;
 
-    protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
+    protected static ?string $navigationIcon = 'heroicon-o-document-text';
+    protected static ?string $navigationGroup = "Information";
 
     public static function form(Form $form): Form
     {
