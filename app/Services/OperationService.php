@@ -2,14 +2,12 @@
 
 namespace App\Services;
 
-use App\Models\Category;
 use App\Models\Operation;
-use App\Models\Team;
 use Illuminate\Support\Facades\Validator;
 
 class OperationService extends InternalService
 {
-    public function getOperationsWithQuery($q = null, $category_id = null)
+    public function getOperationsWithQuery($q = null, $category_id = null, $grouped = true)
     {
         $validator = Validator::make(
             ['q' => $q, 'category_id' => $category_id],
@@ -20,7 +18,7 @@ class OperationService extends InternalService
             throw new \InvalidArgumentException('Invalid input parameters');
         }
 
-        $list = Operation::query();
+        $list = Operation::query()->with('categories');
         if ($q) {
             $list->where(function ($query) use ($q) {
                 $query->where("title", "ilike", "%" . $q . "%")
@@ -34,8 +32,13 @@ class OperationService extends InternalService
                 $query->whereIn('categories.id', $categoryIds);
             });
         }
-        return $list->orderBy("priority", "ASC")->get();
+        $operations = $list->orderBy("priority", "ASC")->get();
+
+        return $grouped ? $operations->groupBy(function ($operation) {
+            return $operation->categories->pluck('name')->toArray();
+        }) : $operations->toArray();
     }
+
 
     public function getOne($id)
     {

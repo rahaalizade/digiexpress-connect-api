@@ -22,14 +22,14 @@ class OperationController extends Controller
     {
         $validator = Validator::make(
             $request->all(),
-            ['q' => 'nullable|string|max:255', 'category_id' => 'nullable|integer']
+            ['q' => 'nullable|string|max:255', 'category_id' => 'nullable|integer', "flat" => "nullable|string"]
         );
 
         if ($validator->fails()) {
             return Response::Failed("Invalid input parameters", 400);
         }
 
-        return Response::Success("Operations list", $this->operation_service->getOperationsWithQuery($request->get("q"), $request->get("category_id")));
+        return Response::Success("Operations list", $this->operation_service->getOperationsWithQuery($request->get("q"), $request->get("category_id")), !(boolean)$request->get("flat"));
     }
 
     public function get($operation)
