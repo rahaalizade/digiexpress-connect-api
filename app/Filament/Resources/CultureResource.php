@@ -45,7 +45,7 @@ class CultureResource extends Resource
         return $table
             ->query(function () {
                 return Dynamic::query()
-                    ->where('page', Page::HOME)
+                    ->where('page', Page::GENERAL)
                     ->where('section', 'OUR_CULTURE');
             })
             ->columns([
