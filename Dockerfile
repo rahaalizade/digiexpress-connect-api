@@ -20,6 +20,10 @@ RUN apk add --no-cache \
     icu-dev \
     nodejs \
     npm \
+    autoconf \
+    gcc \
+    g++ \
+    make \
     && rm -rf /var/cache/apk/*
 
 # Install PHP extensions
@@ -34,8 +38,11 @@ RUN docker-php-ext-configure gd --with-freetype --with-jpeg \
         intl \
         opcache
 
-# Install Redis extension
-RUN pecl install redis && docker-php-ext-enable redis
+# Install Redis extension (using PECL for better compatibility)
+RUN apk add --no-cache redis-dev \
+    && pecl install redis \
+    && docker-php-ext-enable redis \
+    && apk del redis-dev
 
 # Install Composer
 COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
