@@ -1,5 +1,5 @@
 # Use PHP 8.2 FPM Alpine as base image
-FROM php:8.2-fpm-alpine
+FROM artifactory.digikala.com/docker/php:8.2-fpm-alpine
 
 # Set working directory
 WORKDIR /var/www/html
@@ -42,17 +42,21 @@ RUN docker-php-ext-configure gd --with-freetype --with-jpeg \
 RUN pecl install redis \
     && docker-php-ext-enable redis
 
-# Copy application files first
-COPY . .
+# Copy package files first for better caching
+COPY composer.json composer.lock* ./
+COPY package.json package-lock.json* ./
 
 # Install Composer
-COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
+COPY --from=artifactory.digikala.com/docker/composer:latest /usr/bin/composer /usr/bin/composer
 
 # Install PHP dependencies
 RUN composer install --no-dev --optimize-autoloader --no-interaction
 
-# Install Node.js dependencies (including dev dependencies for build)
+# Install Node.js dependencies
 RUN npm ci
+
+# Copy application files
+COPY . .
 
 # Build frontend assets
 RUN npm run build
