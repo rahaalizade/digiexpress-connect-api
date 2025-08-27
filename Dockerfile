@@ -39,28 +39,20 @@ RUN docker-php-ext-configure gd --with-freetype --with-jpeg \
         opcache
 
 # Install Redis extension (using PECL for better compatibility)
-RUN apk add --no-cache redis-dev \
-    && pecl install redis \
-    && docker-php-ext-enable redis \
-    && apk del redis-dev
+RUN pecl install redis \
+    && docker-php-ext-enable redis
+
+# Copy application files first
+COPY . .
 
 # Install Composer
 COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
 
-# Copy composer files
-COPY composer.json composer.lock ./
-
 # Install PHP dependencies
 RUN composer install --no-dev --optimize-autoloader --no-interaction
 
-# Copy package files
-COPY package.json package-lock.json ./
-
-# Install Node.js dependencies
-RUN npm ci --only=production
-
-# Copy application files
-COPY . .
+# Install Node.js dependencies (including dev dependencies for build)
+RUN npm ci
 
 # Build frontend assets
 RUN npm run build
@@ -72,7 +64,7 @@ RUN chown -R www-data:www-data /var/www/html \
 
 # Copy configuration files
 COPY docker/nginx.conf /etc/nginx/nginx.conf
-COPY docker/supervisord.conf /etc/supervisor/conf.d/supervisord.conf
+COPY docker/supervisord.conf /etc/supervisor/supervisord.conf
 COPY docker/php.ini /usr/local/etc/php/conf.d/custom.ini
 
 # Create necessary directories
@@ -83,4 +75,4 @@ RUN mkdir -p /var/log/supervisor \
 EXPOSE 80
 
 # Start supervisor
-CMD ["/usr/bin/supervisord", "-c", "/etc/supervisor/conf.d/supervisord.conf"]
+CMD ["/usr/bin/supervisord", "-c", "/etc/supervisor/supervisord.conf"]
