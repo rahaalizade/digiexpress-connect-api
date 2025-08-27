@@ -42,9 +42,8 @@ RUN docker-php-ext-configure gd --with-freetype --with-jpeg \
 RUN pecl install redis \
     && docker-php-ext-enable redis
 
-# Copy package files first for better caching
-COPY composer.json composer.lock* ./
-COPY package.json package-lock.json* ./
+# Copy application files first
+COPY . .
 
 # Install Composer
 COPY --from=artifactory.digikala.com/docker/composer:latest /usr/bin/composer /usr/bin/composer
@@ -52,11 +51,13 @@ COPY --from=artifactory.digikala.com/docker/composer:latest /usr/bin/composer /u
 # Install PHP dependencies
 RUN composer install --no-dev --optimize-autoloader --no-interaction
 
-# Install Node.js dependencies
+# Set proxy environment variables
+ENV http_proxy="http://172.30.23.24:8000" \
+    https_proxy="http://172.30.23.24:8000" \
+    no_proxy="git.digiexpress.ir,git.digikala.com,.digikala.com,artifactory.digikala.com"
+    
+# Install Node.js dependencies (including dev dependencies for build)
 RUN npm ci
-
-# Copy application files
-COPY . .
 
 # Build frontend assets
 RUN npm run build
